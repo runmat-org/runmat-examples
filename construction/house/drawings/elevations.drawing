@@ -1,6 +1,6 @@
 // The house's exterior elevations at 1/4 in = 1 ft on ANSI D: the south (front) elevation and the
 // east elevation projected beside it, third-angle. The levels, the overall sizes and the roof
-// pitch are marked beside the views; their values are the skeleton's (house_skeleton.part).
+// pitch are marked beside the views; their values are the skeleton's (skeleton/house_skeleton.part).
 import { house } from "../house.assembly"
 
 drawing elevations {

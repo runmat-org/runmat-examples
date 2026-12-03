@@ -12,7 +12,7 @@ IRC-style light-frame construction, with loads from ASCE 7-16 and wood design va
 ## Coordinates, grids and levels
 
 Building x runs east along grid A, y runs north along grid 1, z is up from the top of the slab. The
-origin is the south-west corner of the outside face of the wall framing. `house_skeleton.part`
+origin is the south-west corner of the outside face of the wall framing. `skeleton/house_skeleton.part`
 holds every value below as a plane or frame; every assembly attaches to its frames.
 
 | Grid | Position | What is on it |

@@ -6,8 +6,13 @@ import { gable_wall } from "./gable_wall.part"
 import { roof } from "./roof.part"
 import { window } from "./window.part"
 import { door } from "./door.part"
+import { house_skeleton } from "../skeleton/house_skeleton.part"
 
 assembly envelope {
+    // The house skeleton at the origin, the reference the frames below are read from
+    instance skeleton : house_skeleton = {
+        reference = true
+    }
     // Wall layers, one configuration per wall line and level, on the wall frames
     instance layers_a_l1 : exterior_wall = {
         configuration = { select = named, name = wall_a_l1 }
@@ -16,7 +21,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l1
             },
         )
@@ -28,7 +32,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l1
             },
         )
@@ -40,7 +43,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l1
             },
         )
@@ -52,7 +54,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l1
             },
         )
@@ -64,7 +65,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l2
             },
         )
@@ -76,7 +76,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l2
             },
         )
@@ -88,7 +87,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l2
             },
         )
@@ -100,7 +98,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l2
             },
         )
@@ -111,7 +108,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l2
             },
         )
@@ -122,7 +118,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l2
             },
         )
@@ -133,7 +128,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = building
             },
         )
@@ -146,7 +140,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l1_1
             },
         )
@@ -158,7 +151,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l1_2
             },
         )
@@ -170,7 +162,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l1_3
             },
         )
@@ -182,7 +173,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l1_4
             },
         )
@@ -194,7 +184,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l1_1
             },
         )
@@ -206,7 +195,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l1_2
             },
         )
@@ -218,7 +206,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l1_3
             },
         )
@@ -230,7 +217,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_1_l1_1
             },
         )
@@ -242,7 +228,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_1_l1_2
             },
         )
@@ -254,7 +239,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_5_l1_1
             },
         )
@@ -266,7 +250,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_5_l1_2
             },
         )
@@ -278,7 +261,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l2_1
             },
         )
@@ -290,7 +272,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l2_2
             },
         )
@@ -302,7 +283,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l2_3
             },
         )
@@ -314,7 +294,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_a_l2_4
             },
         )
@@ -326,7 +305,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l2_1
             },
         )
@@ -338,7 +316,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l2_2
             },
         )
@@ -350,7 +327,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l2_3
             },
         )
@@ -362,7 +338,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_d_l2_4
             },
         )
@@ -374,7 +349,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_1_l2_1
             },
         )
@@ -386,7 +360,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_1_l2_2
             },
         )
@@ -398,7 +371,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_5_l2_1
             },
         )
@@ -410,7 +382,6 @@ assembly envelope {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = opening_5_l2_2
             },
         )

@@ -12,8 +12,13 @@ import { truss_tie } from "../+hardware/truss_tie.part"
 import { joist_hanger } from "../+hardware/joist_hanger.part"
 import { anchor_bolt } from "../+hardware/anchor_bolt.part"
 import { hold_down } from "../+hardware/hold_down.part"
+import { house_skeleton } from "../skeleton/house_skeleton.part"
 
 assembly framing {
+    // The house skeleton at the origin, the reference the frames below are read from
+    instance skeleton : house_skeleton = {
+        reference = true
+    }
     // Walls and shear walls, one configuration per wall line and level
     instance wall_a_l1 : wall_framing = {
         configuration = { select = named, name = wall_a_l1 }
@@ -22,7 +27,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l1
             },
         )
@@ -34,7 +38,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l1
             },
         )
@@ -46,7 +49,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l1
             },
         )
@@ -58,7 +60,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l1
             },
         )
@@ -70,7 +71,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l1
             },
         )
@@ -82,7 +82,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l1
             },
         )
@@ -94,7 +93,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l1
             },
         )
@@ -106,7 +104,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l1
             },
         )
@@ -118,7 +115,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l2
             },
         )
@@ -130,7 +126,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_a_l2
             },
         )
@@ -142,7 +137,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l2
             },
         )
@@ -154,7 +148,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_d_l2
             },
         )
@@ -166,7 +159,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l2
             },
         )
@@ -178,7 +170,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_1_l2
             },
         )
@@ -190,7 +181,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l2
             },
         )
@@ -202,7 +192,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = wall_5_l2
             },
         )
@@ -214,7 +203,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = floor_l2
             },
         )
@@ -225,7 +213,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_b2
             },
         )
@@ -239,7 +226,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_b3
             },
         )
@@ -253,7 +239,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_b4
             },
         )
@@ -267,7 +252,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_c2
             },
         )
@@ -281,7 +265,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_c3
             },
         )
@@ -295,7 +278,6 @@ assembly framing {
             to = {
                 frame = interface
                 part = house_skeleton
-                from = "../house_skeleton.part"
                 name = post_c4
             },
         )

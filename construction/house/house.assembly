@@ -2,7 +2,7 @@
 // skeleton sets the grids, levels and frames; the foundation, framing, envelope and interior
 // attach to it, and the MEP systems place in building coordinates. The studies join here as they
 // are built.
-import { house_skeleton } from "./house_skeleton.part"
+import { house_skeleton } from "./skeleton/house_skeleton.part"
 import { foundation } from "./foundation/foundation.assembly"
 import { framing } from "./framing/framing.assembly"
 import { envelope } from "./envelope/envelope.assembly"

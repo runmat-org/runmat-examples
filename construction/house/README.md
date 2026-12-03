@@ -29,7 +29,7 @@ from these loads, and gives the envelope layers, the floor plan and the MEP sizi
 
 ## How the example works
 
-1. **A skeleton sets the layout.** `house_skeleton.part` holds grid lines A–D and 1–5, the levels
+1. **A skeleton sets the layout.** `skeleton/house_skeleton.part` holds grid lines A–D and 1–5, the levels
    from the top of the footing to the ridge, the two roof planes, and a frame for every assembly and
    every window and door opening. `house.assembly` places the foundation, framing, envelope,
    interior and MEP on it.
@@ -94,7 +94,7 @@ A hand estimate in the notes takes the walls, windows and doors together: 118.6 
 ## Files
 
 - `house.assembly`: the entry; places the foundation, framing, envelope, interior and MEP on the skeleton.
-- `house_skeleton.part`: grid lines, levels, roof planes and the frames for assemblies and openings.
+- `skeleton/house_skeleton.part`: grid lines, levels, roof planes and the frames for assemblies and openings.
 - `foundation/`: footings, stem wall and slab on grade with their reinforcement and insulation.
 - `framing/`: wall framing, shear-wall sheathing, the floor system, posts and roof trusses.
 - `+hardware/`: anchor bolts, hold-downs, joist hangers, truss ties and post bases.
