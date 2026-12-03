@@ -1,9 +1,9 @@
-runmat 0.7
-std 1
-
 // The perimeter stem wall: 8 in cast-in-place concrete from the top of the footing to the top
 // of the slab, its outside face on the building line. One #4 continuous bar 3 in below the top
 // carries the anchor-bolt line; the #4 dowels from the footing lap into it (footing.part).
+
+import { concrete, steel_rebar_grade_60 } from "../materials.module"
+
 part stem_wall {
     feature base = plane.offset(base = origin.xy, distance = -22 in)
     sketch wall_s on plane.base {
@@ -16,19 +16,19 @@ part stem_wall {
         ri2 = line(start = [472 in, 352 in], end = [8 in, 352 in])
         ri3 = line(start = [8 in, 352 in], end = [8 in, 8 in])
     }
-    feature wall = extrude(profile = sketch.wall_s, distance = 22 in, mode = new)
+    feature wall = extrude(profile = sketch.wall_s, distance = 22 in)
     feature bar_x0 = plane.offset(base = origin.yz, distance = 1.5 in)
     sketch bars_x_s on plane.bar_x0 {
         c0 = circle(center = [4.5 in, -3.25 in], radius = 0.25 in)
         c1 = circle(center = [355.5 in, -3.25 in], radius = 0.25 in)
     }
-    feature bars_x = extrude(profile = sketch.bars_x_s, distance = 477 in, mode = new)
+    feature bars_x = extrude(profile = sketch.bars_x_s, distance = 477 in)
     feature bar_y0 = plane.offset(base = origin.zx, distance = 1.5 in)
     sketch bars_y_s on plane.bar_y0 {
         c0 = circle(center = [-2.75 in, 4.5 in], radius = 0.25 in)
         c1 = circle(center = [-2.75 in, 475.5 in], radius = 0.25 in)
     }
-    feature bars_y = extrude(profile = sketch.bars_y_s, distance = 357 in, mode = new)
+    feature bars_y = extrude(profile = sketch.bars_y_s, distance = 357 in)
 
     // Connector holes for all: bored holes, cast-in voids and seat reliefs
     feature hw_pl2 = plane.offset(base = origin.xy, distance = -3.5 in)
@@ -396,8 +396,12 @@ part stem_wall {
     }
     feature mep_all_2 = extrude(profile = sketch.mep_all_2_s, distance = 10.8214 in, mode = cut)
     // end MEP penetrations all
-    output stem_wall = { body = feature.wall.body, part_number = "F-2", material = "material.concrete" }
-    material = { body = feature.bars_x.body, material = "material.steel_rebar_grade_60" }
-    material = { body = feature.bars_y.body, material = "material.steel_rebar_grade_60" }
-    region top : face = { select = [feature.wall.face.end], expect = at_least_one, label = "Top of stem wall, sill bearing" }
+    output stem_wall = { body = feature.wall.body, part_number = "F-2", material = material.concrete }
+    assign material.steel_rebar_grade_60 to feature.bars_x.body
+    assign material.steel_rebar_grade_60 to feature.bars_y.body
+    region top : face = {
+        select = [feature.wall.face.end]
+        expect = one_or_more
+        label = "Top of stem wall, sill bearing"
+    }
 }

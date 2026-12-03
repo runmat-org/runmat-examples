@@ -1,12 +1,12 @@
-runmat 0.7
-std 1
-
 // A cabin window frame: the 7075-T6 ring round the skin's window cutout, inside the skin. It
 // takes the pane's pressure load at its seat and puts back the hoop load path the cutout takes
 // out of the skin. 40 mm wide, 8 mm thick, round a 230 x 250 mm cutout with 80 mm corners (the
 // cabin window's outline), and fastened to the skin by twelve 4 mm fasteners on the ring's mid-
 // line. Drawn flat; over its 330 mm the fuselage's 1,977 mm radius bows it by 7 mm. x runs along
 // the fuselage and y round it; the seat (the face toward the cabin) is at z = 0.
+
+import { aluminum_7075 } from "../materials.module"
+
 part window_frame {
     sketch ring_s on origin.xy {
         ol1 = line(start = [-35 mm, -165 mm], end = [35 mm, -165 mm])
@@ -29,14 +29,14 @@ part window_frame {
     feature ring = extrude(profile = sketch.ring_s, distance = 8 mm)
     feature skin_side = plane.offset(base = origin.xy, distance = 8 mm)
     sketch fastener_s on plane.skin_side {
-        a = point(at = [-35.000 mm, -145.000 mm])
-        b = point(at = [35.000 mm, -145.000 mm])
-        c = point(at = [-35.000 mm, 145.000 mm])
-        d = point(at = [35.000 mm, 145.000 mm])
-        e = point(at = [-135.000 mm, -45.000 mm])
-        f = point(at = [-135.000 mm, 45.000 mm])
-        g = point(at = [135.000 mm, -45.000 mm])
-        h = point(at = [135.000 mm, 45.000 mm])
+        a = point(at = [-35 mm, -145 mm])
+        b = point(at = [35 mm, -145 mm])
+        c = point(at = [-35 mm, 145 mm])
+        d = point(at = [35 mm, 145 mm])
+        e = point(at = [-135 mm, -45 mm])
+        f = point(at = [-135 mm, 45 mm])
+        g = point(at = [135 mm, -45 mm])
+        h = point(at = [135 mm, 45 mm])
         i = point(at = [105.711 mm, 115.711 mm])
         j = point(at = [-105.711 mm, 115.711 mm])
         k = point(at = [-105.711 mm, -115.711 mm])
@@ -44,10 +44,28 @@ part window_frame {
     }
     feature fastener_holes = hole(
         face = feature.ring.face.end,
-        at = { a = sketch.fastener_s.a.at, b = sketch.fastener_s.b.at, c = sketch.fastener_s.c.at, d = sketch.fastener_s.d.at, e = sketch.fastener_s.e.at, f = sketch.fastener_s.f.at, g = sketch.fastener_s.g.at, h = sketch.fastener_s.h.at, i = sketch.fastener_s.i.at, j = sketch.fastener_s.j.at, k = sketch.fastener_s.k.at, l = sketch.fastener_s.l.at },
-        spec = { standard = iso, size = "M4", fit = close },
-        through_all
+        at = {
+            a = sketch.fastener_s.a.at
+            b = sketch.fastener_s.b.at
+            c = sketch.fastener_s.c.at
+            d = sketch.fastener_s.d.at
+            e = sketch.fastener_s.e.at
+            f = sketch.fastener_s.f.at
+            g = sketch.fastener_s.g.at
+            h = sketch.fastener_s.h.at
+            i = sketch.fastener_s.i.at
+            j = sketch.fastener_s.j.at
+            k = sketch.fastener_s.k.at
+            l = sketch.fastener_s.l.at
+        },
+        spec = { standard = iso, size = M4, fit = close },
+        through_all = true,
     )
 
-    output window_frame = { body = feature.ring.body, part_number = "FUS-WF-041", material = "aluminum_7075", color = "#A7B596" }
+    output window_frame = {
+        body = feature.ring.body
+        part_number = "FUS-WF-041"
+        material = aluminum_7075
+        color = "#A7B596"
+    }
 }

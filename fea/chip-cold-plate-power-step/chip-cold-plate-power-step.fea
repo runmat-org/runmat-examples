@@ -24,6 +24,8 @@
 // - Time constant: the block stores rho c V = 2700 x 896 x 3.61e-5 = 87 J/K behind about
 //   0.4 K/W, so tau = 35 s: about 63 % of the final rise by 35 s and 95 % by 105 s.
 
+import { aluminum_6061_t6, water } from "./materials.module"
+
 geometry plate {
     file = "./geometry/chip-cold-plate.step"
     units = mm
@@ -46,32 +48,6 @@ mesh plate on geometry.plate {
     }
 }
 
-material aluminum_6061_t6 {
-    mass_density = 2700 kg/m^3
-    thermal {
-        reference_temperature = 298.15 K
-        modulus_temperature_coefficient = 0 K^-1
-        expansion_coefficient = 0.0000236 K^-1
-        conductivity = 167 W/m/K
-        specific_heat = 896 J/kg/K
-    }
-}
-
-material water {
-    mass_density = 997 kg/m^3
-    fluid {
-        law = incompressible_newtonian
-        dynamic_viscosity = 0.000855 Pa*s
-    }
-    thermal {
-        reference_temperature = 298.15 K
-        modulus_temperature_coefficient = 0 K^-1
-        expansion_coefficient = 0.000276 K^-1
-        conductivity = 0.613 W/m/K
-        specific_heat = 4179 J/kg/K
-    }
-}
-
 model power_step {
     thermal { reference_temperature = 298.15 K }
     assign material.aluminum_6061_t6 to geometry.plate.region.block
@@ -86,11 +62,8 @@ model power_step {
     }
     constraint walls { fluid.no_slip_wall { target = geometry.plate.region.channel_wall } }
     load outlet { fluid.outlet_pressure { target = geometry.plate.region.outlet; value = 0 Pa } }
-    initial block_start {
-        thermal.temperature { target = geometry.plate.region.block; uniform = 298.15 K }
-    }
-    initial coolant_start {
-        thermal.temperature { target = geometry.plate.region.coolant; uniform = 298.15 K }
+    initial start {
+        thermal.temperature { target = whole_model; uniform = 298.15 K }
     }
     interface wetted_wall {
         conjugate_heat_transfer.perfect {
@@ -111,7 +84,7 @@ study die_warm_up {
             end_time = 150 s
             time_step = 1 s
         }
-        initial_conditions = [model.initial.block_start, model.initial.coolant_start]
+        initial_conditions = [model.initial.start]
     }
     output temperature = analysis.warm_up.field.node.temperature
     output velocity = analysis.warm_up.field.cell.fluid_velocity

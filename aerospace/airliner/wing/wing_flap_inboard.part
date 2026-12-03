@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // The inboard flap, aft of the rear spar.
+
+import { aluminum_2024 } from "../materials.module"
+
 part wing_flap_inboard {
     input side : real = 1
 
@@ -21,5 +21,10 @@ part wing_flap_inboard {
     }
     feature piece = loft(profiles = [sketch.s0, sketch.s1])
 
-    output wing_flap_inboard = { body = feature.piece.body, part_number = "WNG-FL-630", material = "aluminum_2024", color = "#B1B7BF" }
+    output wing_flap_inboard = {
+        body = feature.piece.body
+        part_number = "WNG-FL-630"
+        material = aluminum_2024
+        color = "#B1B7BF"
+    }
 }

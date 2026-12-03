@@ -1,11 +1,11 @@
-runmat 0.7
-std 1
-
 // Study stand-in for what the gimbal's yaw arm carries, in the arm's frame: the roll motor
 // (17 x 5 mm) on the arm's seat 12 mm under the plate, and ahead of it the yoke, pitch motor,
 // camera and lens. Together they weigh 52.3 g with the centre of mass 17.7 mm ahead of the yaw
 // axis. The motor's back face bears on the seat around its bore and screws; one stiff block runs
 // from the motor's front face to the centre of mass, where the study applies the load.
+
+import { aluminum_6061 } from "../materials.module"
+
 part gimbal_payload {
     feature seat = plane.offset(base = origin.yz, distance = -5.5 mm)
     sketch motor_s on plane.seat {
@@ -21,5 +21,5 @@ part gimbal_payload {
     }
     feature block = extrude(profile = sketch.block_s, distance = 18.2 mm, mode = add)
     region load_point : face = { select = [feature.block.face.end], expect = exactly_one }
-    output gimbal_payload = { body = feature.motor.body, material = "aluminum_6061", color = "#8A9099" }
+    output gimbal_payload = { body = feature.motor.body, material = aluminum_6061, color = "#8A9099" }
 }

@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // The cabin floor over one barrel section: honeycomb panels on the floor beams.
+
+import { composite } from "../materials.module"
+
 part floor_panel {
     sketch s on origin.xy {
         l1 = line(start = [0 mm, -1775.749 mm], end = [8000 mm, -1775.749 mm])
@@ -11,5 +11,10 @@ part floor_panel {
     }
     feature panel = extrude(profile = sketch.s, distance = 10 mm)
 
-    output floor_panel = { body = feature.panel.body, part_number = "FUS-FP-410", material = "composite", color = "#6A7078" }
+    output floor_panel = {
+        body = feature.panel.body
+        part_number = "FUS-FP-410"
+        material = composite
+        color = "#6A7078"
+    }
 }

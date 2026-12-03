@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // A business seat's cushion and back, 500 mm wide, in leather.
+
+import { leather } from "../materials.module"
+
 part seat_cushion_business {
     sketch s on origin.zx {
         c1 = spline(points = [[409.451 mm, -222.005 mm], [418.133 mm, -242.912 mm], [437.657 mm, -254.367 mm]])
@@ -21,7 +21,12 @@ part seat_cushion_business {
         c15 = spline(points = [c14.end, [407.458 mm, 255.769 mm], [400.549 mm, 232.005 mm]])
         c16 = line(start = c15.end, end = c1.start)
     }
-    feature body = extrude(profile = sketch.s, distance = 500 mm, symmetric)
+    feature body = extrude(profile = sketch.s, distance = 500 mm, symmetric = true)
 
-    output seat_cushion_business = { body = feature.body.body, part_number = "CAB-ST-220", material = "leather", color = "#5A2E3B" }
+    output seat_cushion_business = {
+        body = feature.body.body
+        part_number = "CAB-ST-220"
+        material = leather
+        color = "#5A2E3B"
+    }
 }

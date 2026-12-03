@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // A horizontal stabilizer ahead of the elevator hinge: NACA 0010, swept 33° with 7° dihedral.
+
+import { composite } from "../materials.module"
+
 part stabilizer {
     input side : real = 1
 
@@ -28,5 +28,10 @@ part stabilizer {
     }
     feature hollow = loft(profiles = [sketch.is0, sketch.is1], mode = cut)
 
-    output stabilizer = { body = feature.surface.body, part_number = "EMP-HT-710", material = "composite", color = "#E4E7EB" }
+    output stabilizer = {
+        body = feature.surface.body
+        part_number = "EMP-HT-710"
+        material = composite
+        color = "#E4E7EB"
+    }
 }

@@ -1,9 +1,9 @@
-runmat 0.7
-std 1
-
 // The aft pressure bulkhead: a 4 mm spherical dome, convex aft, closing the cabin inside the tail cone.
 // `sweep` turns the profile through less than a full turn for a study sector
 // (simulation/bulkhead_sector.assembly); the aircraft uses the full 360 degrees.
+
+import { aluminum_2024 } from "../materials.module"
+
 part aft_pressure_bulkhead {
     input sweep : angle = 360 deg
 
@@ -16,10 +16,15 @@ part aft_pressure_bulkhead {
     feature dome = revolve(profile = sketch.s, axis = origin.x, angle = input.sweep)
 
     // The cabin side (forward, concave), the rim on the fuselage frame, and a sector's cut faces.
-    region cabin_side : face = { select = [feature.dome.face.side(s.c3)], expect = at_least_one, label = "cabin_side" }
-    region rim : face = { select = [feature.dome.face.side(s.c4)], expect = at_least_one, label = "rim" }
-    region cut_start : face = { select = [feature.dome.face.start], expect = any, label = "cut_start" }
-    region cut_end : face = { select = [feature.dome.face.end], expect = any, label = "cut_end" }
+    region cabin_side : face = { select = [feature.dome.face.side(s.c3)], expect = one_or_more, label = cabin_side }
+    region rim : face = { select = [feature.dome.face.side(s.c4)], expect = one_or_more, label = rim }
+    region cut_start : face = { select = [feature.dome.face.start], expect = any, label = cut_start }
+    region cut_end : face = { select = [feature.dome.face.end], expect = any, label = cut_end }
 
-    output aft_pressure_bulkhead = { body = feature.dome.body, part_number = "FUS-PB-060", material = "aluminum_2024", color = "#A7B596" }
+    output aft_pressure_bulkhead = {
+        body = feature.dome.body
+        part_number = "FUS-PB-060"
+        material = aluminum_2024
+        color = "#A7B596"
+    }
 }

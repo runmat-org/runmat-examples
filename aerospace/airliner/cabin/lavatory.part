@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // A lavatory: a monument with its door on the aisle.
+
+import { polycarbonate } from "../materials.module"
+
 part lavatory {
     sketch s on origin.yz {
         l1 = line(start = [250 mm, -400 mm], end = [1700 mm, -400 mm])
@@ -21,5 +21,10 @@ part lavatory {
     }
     feature door = extrude(profile = sketch.d, distance = 10 mm, mode = cut)
 
-    output lavatory = { body = feature.box.body, part_number = "CAB-LV-610", material = "polycarbonate", color = "#E5E1D8" }
+    output lavatory = {
+        body = feature.box.body
+        part_number = "CAB-LV-610"
+        material = polycarbonate
+        color = "#E5E1D8"
+    }
 }

@@ -1,30 +1,32 @@
-runmat 0.7
-std 1
-
 // The nose landing gear leg: oleo strut, axle and two wheels.
+import { gear_strut } from "./gear_strut.part"
+import { axle } from "./axle.part"
+import { tyre } from "./tyre.part"
+import { hub } from "./hub.part"
+
 assembly nose_gear {
-    use part gear_strut as strut {
-        configuration = { select = inputs, values = { length = 2150 mm, radius = 80 mm, bore = 60 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, 0 mm, -2150 mm] } }
+    instance strut : gear_strut = {
+        inputs = { bore = 60 mm, length = 2150 mm, radius = 80 mm }
+        placement = offset(translation = [0 mm, 0 mm, -2150 mm])
     }
-    use part axle as axle {
-        configuration = { select = inputs, values = { length = 740 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, 0 mm, -2150 mm] } }
+    instance axle : axle = {
+        inputs = { length = 740 mm }
+        placement = offset(translation = [0 mm, 0 mm, -2150 mm])
     }
-    use part tyre as inboard_tyre {
-        configuration = { select = inputs, values = { rim = 270 mm, tube = 110 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, -260 mm, -2150 mm] } }
+    instance inboard_tyre : tyre = {
+        inputs = { rim = 270 mm, tube = 110 mm }
+        placement = offset(translation = [0 mm, -260 mm, -2150 mm])
     }
-    use part hub as inboard_hub {
-        configuration = { select = inputs, values = { radius = 270 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, -260 mm, -2150 mm] } }
+    instance inboard_hub : hub = {
+        inputs = { radius = 270 mm }
+        placement = offset(translation = [0 mm, -260 mm, -2150 mm])
     }
-    use part tyre as outboard_tyre {
-        configuration = { select = inputs, values = { rim = 270 mm, tube = 110 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, 260 mm, -2150 mm] } }
+    instance outboard_tyre : tyre = {
+        inputs = { rim = 270 mm, tube = 110 mm }
+        placement = offset(translation = [0 mm, 260 mm, -2150 mm])
     }
-    use part hub as outboard_hub {
-        configuration = { select = inputs, values = { radius = 270 mm } }
-        placement = { placement = offset, offset = { translation = [0 mm, 260 mm, -2150 mm] } }
+    instance outboard_hub : hub = {
+        inputs = { radius = 270 mm }
+        placement = offset(translation = [0 mm, 260 mm, -2150 mm])
     }
 }

@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // The vertical fin ahead of the rudder hinge: NACA 0011, swept 38°.
+
+import { composite } from "../materials.module"
+
 part fin {
     feature st0 = plane.offset(base = origin.xy, distance = 1500 mm)
     sketch s0 on plane.st0 {
@@ -26,5 +26,10 @@ part fin {
     }
     feature hollow = loft(profiles = [sketch.is0, sketch.is1], mode = cut)
 
-    output fin = { body = feature.surface.body, part_number = "EMP-VT-700", material = "composite", color = "#E4E7EB" }
+    output fin = {
+        body = feature.surface.body
+        part_number = "EMP-VT-700"
+        material = composite
+        color = "#E4E7EB"
+    }
 }

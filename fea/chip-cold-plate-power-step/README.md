@@ -57,7 +57,7 @@ Together the die settles near 25 + 0.9 + 18 + 2 = 46 °C. The block stores ρcV 
            end_time = 150 s
            time_step = 1 s
        }
-       initial_conditions = [model.initial.block_start, model.initial.coolant_start]
+       initial_conditions = [model.initial.start]
    }
    ```
 
@@ -101,6 +101,7 @@ stronger than Shah's estimate, so a steady die temperature a few kelvin under 46
 ## Files
 
 - `chip-cold-plate-power-step.fea`: the transient conjugate heat transfer study, with its hand checks in the header.
+- `materials.module`: the materials the study imports: `aluminum_6061_t6` and `water`.
 - `geometry/chip-cold-plate.step`: the block and the water as STEP, with the body and face names the study selects.
 - `runmat.toml`: the project file.
 

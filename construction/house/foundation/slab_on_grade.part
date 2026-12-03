@@ -1,11 +1,11 @@
-runmat 0.7
-std 1
-
 // The slab on grade, inside the stem wall: a 4 in concrete slab on a 10 mil polyethylene vapor
 // retarder, 2 in of XPS under the slab (R-10), 4 in of compacted crushed-stone base, and 1 in
 // of XPS (R-5) on the inside face of the stem wall from the top of the slab down to the footing,
 // the slab-edge thermal break. The pad footings come up through the base and the insulation to
 // the vapor retarder. Each layer is its own body with its material.
+
+import { concrete, crushed_stone_gravel, polyethylene_10_mil, xps_foam } from "../materials.module"
+
 part slab_on_grade {
     feature slab_plane = plane.offset(base = origin.xy, distance = -4 in)
     sketch slab_s on plane.slab_plane {
@@ -14,7 +14,7 @@ part slab_on_grade {
         e2 = line(start = [471 in, 351 in], end = [9 in, 351 in])
         e3 = line(start = [9 in, 351 in], end = [9 in, 9 in])
     }
-    feature slab = extrude(profile = sketch.slab_s, distance = 4 in, mode = new)
+    feature slab = extrude(profile = sketch.slab_s, distance = 4 in)
     feature vapor_retarder_plane = plane.offset(base = origin.xy, distance = -4.01 in)
     sketch vapor_retarder_s on plane.vapor_retarder_plane {
         e0 = line(start = [9 in, 9 in], end = [471 in, 9 in])
@@ -22,7 +22,7 @@ part slab_on_grade {
         e2 = line(start = [471 in, 351 in], end = [9 in, 351 in])
         e3 = line(start = [9 in, 351 in], end = [9 in, 9 in])
     }
-    feature vapor_retarder = extrude(profile = sketch.vapor_retarder_s, distance = 0.01 in, mode = new)
+    feature vapor_retarder = extrude(profile = sketch.vapor_retarder_s, distance = 0.01 in)
     feature sub_slab_insulation_plane = plane.offset(base = origin.xy, distance = -6.01 in)
     sketch sub_slab_insulation_s on plane.sub_slab_insulation_plane {
         e0 = line(start = [9 in, 9 in], end = [471 in, 9 in])
@@ -30,7 +30,7 @@ part slab_on_grade {
         e2 = line(start = [471 in, 351 in], end = [9 in, 351 in])
         e3 = line(start = [9 in, 351 in], end = [9 in, 9 in])
     }
-    feature sub_slab_insulation = extrude(profile = sketch.sub_slab_insulation_s, distance = 2 in, mode = new)
+    feature sub_slab_insulation = extrude(profile = sketch.sub_slab_insulation_s, distance = 2 in)
     feature gravel_base_plane = plane.offset(base = origin.xy, distance = -10.01 in)
     sketch gravel_base_s on plane.gravel_base_plane {
         e0 = line(start = [9 in, 9 in], end = [471 in, 9 in])
@@ -38,7 +38,7 @@ part slab_on_grade {
         e2 = line(start = [471 in, 351 in], end = [9 in, 351 in])
         e3 = line(start = [9 in, 351 in], end = [9 in, 9 in])
     }
-    feature gravel_base = extrude(profile = sketch.gravel_base_s, distance = 4 in, mode = new)
+    feature gravel_base = extrude(profile = sketch.gravel_base_s, distance = 4 in)
     sketch sub_slab_insulation_pads_s on plane.sub_slab_insulation_plane {
         b2_0 = line(start = [105 in, 129 in], end = [135 in, 129 in])
         b2_1 = line(start = [135 in, 129 in], end = [135 in, 159 in])
@@ -104,7 +104,7 @@ part slab_on_grade {
         ri2 = line(start = [471 in, 351 in], end = [9 in, 351 in])
         ri3 = line(start = [9 in, 351 in], end = [9 in, 9 in])
     }
-    feature edge_insulation = extrude(profile = sketch.edge_insulation_s, distance = 22 in, mode = new)
+    feature edge_insulation = extrude(profile = sketch.edge_insulation_s, distance = 22 in)
 
     // Connector holes for all: bored holes, cast-in voids and seat reliefs
     feature hw_pl0 = plane.offset(base = origin.xy, distance = -3.5 in)
@@ -205,10 +205,10 @@ part slab_on_grade {
     }
     feature mep_all_13 = extrude(profile = sketch.mep_all_13_s, distance = 4.95 in, mode = cut)
     // end MEP penetrations all
-    output slab_on_grade = { body = feature.slab.body, part_number = "F-3", material = "material.concrete" }
-    material = { body = feature.vapor_retarder.body, material = "material.polyethylene_10_mil" }
-    material = { body = feature.sub_slab_insulation.body, material = "material.xps_foam" }
-    material = { body = feature.gravel_base.body, material = "material.crushed_stone_gravel" }
-    material = { body = feature.edge_insulation.body, material = "material.xps_foam" }
+    output slab_on_grade = { body = feature.slab.body, part_number = "F-3", material = material.concrete }
+    assign material.polyethylene_10_mil to feature.vapor_retarder.body
+    assign material.xps_foam to feature.sub_slab_insulation.body
+    assign material.crushed_stone_gravel to feature.gravel_base.body
+    assign material.xps_foam to feature.edge_insulation.body
     region top_of_slab : face = { select = [feature.slab.face.end], expect = exactly_one, label = "Top of slab" }
 }

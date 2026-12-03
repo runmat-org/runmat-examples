@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // The flight deck and forward cabin floor, from the rudder pedals aft to the first barrel section.
+
+import { composite } from "../materials.module"
+
 part cockpit_floor {
     feature datum = plane.offset(base = origin.xy, distance = -410 mm)
     sketch s on plane.datum {
@@ -58,5 +58,10 @@ part cockpit_floor {
     }
     feature floor = extrude(profile = sketch.s, distance = 10 mm)
 
-    output cockpit_floor = { body = feature.floor.body, part_number = "FD-FL-300", material = "composite", color = "#6A7078" }
+    output cockpit_floor = {
+        body = feature.floor.body
+        part_number = "FD-FL-300"
+        material = composite
+        color = "#6A7078"
+    }
 }

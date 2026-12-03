@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // An overhead bin module: its back on the lining, its door curving down to the aisle.
+
+import { polycarbonate } from "../materials.module"
+
 part overhead_bin {
     sketch s on origin.yz {
         c1 = spline(points = [[1472.277 mm, 1014.654 mm], [1480.883 mm, 998.938 mm], [1462.982 mm, 999.71 mm]])
@@ -15,7 +15,12 @@ part overhead_bin {
         c9 = spline(points = [c8.end, [968.804 mm, 1495.279 mm], [993.476 mm, 1486.65 mm]])
         c10 = line(start = c9.end, end = c1.start)
     }
-    feature bin = extrude(profile = sketch.s, distance = 1590 mm, symmetric)
+    feature bin = extrude(profile = sketch.s, distance = 1590 mm, symmetric = true)
 
-    output overhead_bin = { body = feature.bin.body, part_number = "CAB-BN-520", material = "polycarbonate", color = "#E1E4E8" }
+    output overhead_bin = {
+        body = feature.bin.body
+        part_number = "CAB-BN-520"
+        material = polycarbonate
+        color = "#E1E4E8"
+    }
 }

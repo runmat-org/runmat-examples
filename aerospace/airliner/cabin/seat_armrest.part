@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // An armrest between two seats, on a post from the seat frame.
+
+import { polycarbonate } from "../materials.module"
+
 part seat_armrest {
     sketch s on origin.zx {
         l1 = line(start = [595 mm, -150 mm], end = [595 mm, 200 mm])
@@ -13,7 +13,12 @@ part seat_armrest {
         l7 = line(start = [645 mm, 300 mm], end = [645 mm, -150 mm])
         l8 = line(start = [645 mm, -150 mm], end = [595 mm, -150 mm])
     }
-    feature body = extrude(profile = sketch.s, distance = 40 mm, symmetric)
+    feature body = extrude(profile = sketch.s, distance = 40 mm, symmetric = true)
 
-    output seat_armrest = { body = feature.body.body, part_number = "CAB-ST-130", material = "polycarbonate", color = "#4C535B" }
+    output seat_armrest = {
+        body = feature.body.body
+        part_number = "CAB-ST-130"
+        material = polycarbonate
+        color = "#4C535B"
+    }
 }

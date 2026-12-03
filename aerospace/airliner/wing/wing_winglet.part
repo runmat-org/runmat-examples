@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // The winglet: a swept, canted blade lofted up from inside the wing tip.
+
+import { composite } from "../materials.module"
+
 part wing_winglet {
     input side : real = 1
 
@@ -17,5 +17,10 @@ part wing_winglet {
     }
     feature blade = loft(profiles = [sketch.s0, sketch.s1])
 
-    output wing_winglet = { body = feature.blade.body, part_number = "WNG-WL-700", material = "composite", color = "#E4E7EB" }
+    output wing_winglet = {
+        body = feature.blade.body
+        part_number = "WNG-WL-700"
+        material = composite
+        color = "#E4E7EB"
+    }
 }

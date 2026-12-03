@@ -48,11 +48,14 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    The `service` exploded view lifts the shell, slides the battery out and separates the board
    stack.
 
-2. **Designs that name each other.** Files in one folder use each other directly. A file names a
-   design in another folder with `from`, and a drawing view names its model the same way:
+2. **Designs that name each other.** A file imports each design it names from that design's
+   file. An assembly places it with an `instance` line, and a drawing view names it as its
+   model:
 
    ```
-   use part arm from "../mechanical/arm" as arm
+   import { arm } from "../mechanical/arm/arm.part"
+
+   instance arm : arm
    ```
 
 3. **Circuit simulations with specs.** Each simulation measures its result against a spec. The
@@ -99,8 +102,8 @@ fins in the props' downwash.
 
 ## What to try
 
-1. Change the arm laminate's modulus and density in `simulation/arm_modal.fea`, run the study, and
-   compare the first flap mode with the 476 Hz target.
+1. Change the arm laminate's modulus and density in `simulation/arm_modal.materials.module`, run
+   `simulation/arm_modal.fea`, and compare the first flap mode with the 476 Hz target.
 2. Change phase A's current-sense filter capacitor (`CISA` in the `channel` sheet of
    `electrical/esc/esc.circuit`) from 10 nF to 22 nF. The corner is 1 / (2π · R · C), so 1 kΩ with
    22 nF gives 7.23 kHz, outside the 14–18 kHz spec. Re-run `current_sense` and read its measures.

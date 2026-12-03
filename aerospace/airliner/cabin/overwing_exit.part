@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // A door, 510 mm wide and 920 mm tall: its outer skin, 6 mm proud of the fuselage; to starboard, or to port in the opposite hand.
+
+import { aluminum_2024 } from "../materials.module"
+
 part overwing_exit {
     input side : real = 1
 
@@ -25,5 +25,10 @@ part overwing_exit {
     }
     feature cut = extrude(profile = sketch.o, distance = 2180 mm, mode = intersect)
 
-    output overwing_exit = { body = feature.skin.body, part_number = "FUS-DR-710", material = "aluminum_2024", color = "#EEF0F2" }
+    output overwing_exit = {
+        body = feature.skin.body
+        part_number = "FUS-DR-710"
+        material = aluminum_2024
+        color = "#EEF0F2"
+    }
 }

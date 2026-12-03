@@ -1,7 +1,7 @@
-runmat 0.7
-std 1
-
 // A countersunk rivet, axis along z: its head sits flush, 1 mm under the skin's outer face.
+
+import { aluminum_2117 } from "../materials.module"
+
 part rivet {
     sketch s on origin.yz {
         l1 = line(start = [0 mm, -16 mm], end = [2.4 mm, -16 mm])
@@ -12,5 +12,10 @@ part rivet {
     }
     feature body = revolve(profile = sketch.s, axis = origin.z, angle = 360 deg)
 
-    output rivet = { body = feature.body.body, part_number = "MS20426AD6", material = "aluminum_2117", color = "#BFC4CB" }
+    output rivet = {
+        body = feature.body.body
+        part_number = MS20426AD6
+        material = aluminum_2117
+        color = "#BFC4CB"
+    }
 }
