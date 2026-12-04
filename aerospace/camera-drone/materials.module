@@ -1,10 +1,31 @@
-material al_6061 = { mass_density = 2700 kg/m^3, color = "#c7ccd4" }
+// Aluminum 6061-T6, for al_6061 and aluminum_6061: E = 68.9 GPa, nu = 0.33, yield 276 MPa,
+// ultimate 310 MPa. Source: ASM Aerospace Specification Metals data sheet for 6061-T6 (typical
+// values).
+material al_6061 = {
+    mass_density = 2700 kg/m^3
+    elastic = { youngs_modulus = 68.9 GPa, poisson_ratio = 0.33 }
+    color = "#c7ccd4"
+}
 
-material aluminum_6061 = { mass_density = 2700 kg/m^3, color = "#c7ccd4" }
+material aluminum_6061 = {
+    mass_density = 2700 kg/m^3
+    elastic = { youngs_modulus = 68.9 GPa, poisson_ratio = 0.33 }
+    color = "#c7ccd4"
+}
 
 material aluminum_7075 = { mass_density = 2810 kg/m^3, color = "#c7ccd4" }
 
-material carbon_fiber = { mass_density = 1600 kg/m^3, color = "#383b40" }
+// Carbon fiber/epoxy, woven standard-modulus fabric at 0/90 degrees, 50% fiber volume, cured at
+// 120 C, dry, room temperature: the usual layup of roll-wrapped tubes and arms. E and nu are the
+// in-plane values along a fiber direction, modeled as isotropic. Strengths along a fiber
+// direction: tensile 600 MPa, compressive 570 MPa, in-plane shear 90 MPa. Source: Performance
+// Composites Ltd, "Mechanical Properties of Carbon Fibre Composite Materials", table "Fibre /
+// Epoxy resin (120 C cure)", Std CF Fabric column (reference values, not design allowables).
+material carbon_fiber = {
+    mass_density = 1600 kg/m^3
+    elastic = { youngs_modulus = 70 GPa, poisson_ratio = 0.1 }
+    color = "#383b40"
+}
 
 material composite = { mass_density = 1850 kg/m^3, color = "#e0e3e6" }
 
