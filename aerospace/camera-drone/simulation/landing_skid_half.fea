@@ -3,15 +3,16 @@
 // about a minute where the full study (landing_skid.fea) takes about half an hour, and it is
 // checked against that study's 3.5 mm result (see DESIGN-NOTES.md).
 //
-// Geometry: ./geometry/landing_skid_half.step, exported from landing_skid_half.part, which cuts
-// the full skid's STEP at y = 34 mm. The half sole takes half of the 97 N touchdown load.
+// Geometry: landing_skid_half.part, read directly. The part cuts the full skid at y = 34 mm from
+// geometry/landing_skid.step, the skid part's STEP export: a part can't yet take another part's
+// body, so re-export that file after changing the skid. The half sole takes half of the 97 N touchdown load.
 // Load, material and limit are as in landing_skid.fea.
 
 import { nylon_gf30 } from "./landing_skid_half.materials.module"
+import { landing_skid_half } from "./landing_skid_half.part"
 
 geometry skid {
-    file = "./geometry/landing_skid_half.step"
-    units = mm
+    design = landing_skid_half
     region body : solid { select name "landing_skid_half"; expect exactly_one }
     region mount : face { select name "mount"; expect one_or_more }
     region sole : face { select name "sole"; expect exactly_one }

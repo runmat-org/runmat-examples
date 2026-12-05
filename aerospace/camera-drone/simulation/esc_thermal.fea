@@ -1,7 +1,7 @@
 // The 4-in-1 ESC at full throttle inside the closed body: its losses pass through a gap pad into
 // the aluminium heatsink in the belly window, whose fins give them to the propellers' downwash.
 //
-// Geometry: ./geometry/esc_thermal.step, exported from esc_thermal.assembly (the heatsink, the gap
+// Geometry: esc_thermal.assembly, read directly at its defaults (the heatsink, the gap
 // pad on its pedestal and the ESC as a plate on its standoffs). The lower shell is left out: the
 // heatsink clears its window by 0.1 mm or more, so the shell carries none of the heat.
 //
@@ -33,10 +33,10 @@
 // the edge bridges' figure.
 
 import { board_stack, gap_pad, aluminum_6061 } from "./esc_thermal.materials.module"
+import { esc_thermal } from "./esc_thermal.assembly"
 
 geometry esc {
-    file = "./geometry/esc_thermal.step"
-    units = mm
+    design = esc_thermal
     interfaces = shared
     region board : solid { select name "esc_board_thermal"; expect exactly_one }
     region pad : solid { select name "thermal_pad"; expect exactly_one }

@@ -1,7 +1,7 @@
 // The gimbal's yaw arm on a hard landing. The arm's plate is bolted to the yaw motor's rotor
 // (held here); its drop carries the roll motor, yoke, pitch motor, camera and lens.
 //
-// Geometry: ./geometry/yaw_arm_study.step, exported from yaw_arm_study.assembly (the arm's
+// Geometry: yaw_arm_study.assembly, read directly at its defaults (the arm's
 // 3.5 mm drop and the payload stand-in: the roll motor seated on the arm's seat face and a stiff
 // block out to the payload's centre of mass). `wall` in ../mechanical/gimbal/gimbal_yaw_arm.part
 // is the drop's thickness to change.
@@ -13,10 +13,10 @@
 // Material: 6061-T6, yield 276 MPa; the 184 MPa limit is its yield over a factor of 1.5.
 
 import { aluminum_6061_t6 } from "./yaw_arm_landing.materials.module"
+import { yaw_arm_study } from "./yaw_arm_study.assembly"
 
 geometry gimbal {
-    file = "./geometry/yaw_arm_study.step"
-    units = mm
+    design = yaw_arm_study
     interfaces = shared
     region yaw_arm : solid { select name "gimbal_yaw_arm"; expect exactly_one }
     region payload : solid { select name "gimbal_payload"; expect exactly_one }

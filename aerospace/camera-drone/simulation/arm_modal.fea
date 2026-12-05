@@ -1,6 +1,6 @@
 // The folding arm's natural frequencies against the propeller's excitation.
 //
-// Geometry: ./geometry/arm_study.step, exported from arm_study.assembly (the arm at its 88.2 mm
+// Geometry: arm_study.assembly, read directly at its defaults (the arm at its 88.2 mm
 // default and the motor pod on its pad; the drone's rear arms are 90.6 mm, so the check below
 // takes the rear arm). The arm turns on the hinge pin, and the latch holds it unfolded; fixing
 // the knuckle's pin bore is stiffer than the pin, lugs and latch, so these frequencies are an
@@ -23,10 +23,10 @@
 // 3.8 g, f1 = sqrt(k/m)/(2 pi) = 499 Hz, 1.36 x the 368 Hz blade pass.
 
 import { prepreg_carbon, pod_lumped } from "./arm_modal.materials.module"
+import { arm_study } from "./arm_study.assembly"
 
 geometry arm {
-    file = "./geometry/arm_study.step"
-    units = mm
+    design = arm_study
     interfaces = shared
     region arm : solid { select name "arm"; expect exactly_one }
     region pod : solid { select name "motor_pod"; expect exactly_one }

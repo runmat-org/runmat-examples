@@ -68,8 +68,10 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    The ESC's `current_sense` simulation checks the shunt filter's corner, and `gate_drive` checks
    the switch node's rise time and overshoot.
 
-4. **FEA on exported geometry.** Each study reads a STEP file exported from a study assembly in
-   `simulation/` and selects regions by name. `arm_modal.fea` fixes the arm at its pin bore and
+4. **FEA on the designs.** Each study imports its study part or assembly from `simulation/` (or
+   the skid part from `mechanical/`), reads it at its defaults, and selects regions by the
+   design's names. Run a study from this folder, where `runmat.toml` is, so it can reach the
+   parts it imports: `runmat run simulation/arm_modal.fea`. `arm_modal.fea` fixes the arm at its pin bore and
    carries the motor pod as a lumped mass:
 
    ```

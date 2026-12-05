@@ -1,5 +1,5 @@
 // The 4-in-1 ESC as the thermal study sees it: a 52 x 52 x 1.6 mm plate with the board's
-// outline and its four stack holes. The FEA reads STEP solids and has no reader for a routed
+// outline and its four stack holes. The FEA reads solids and has no reader for a routed
 // board's copper yet, so the board is a plate with the four-layer stack's in-plane conductivity
 // and its losses spread over its volume. Its origin is the board's centre on its underside.
 

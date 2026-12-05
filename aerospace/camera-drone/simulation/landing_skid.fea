@@ -3,9 +3,10 @@
 // 1^2 / (2 x 0.002) = 250 m/s^2, about 25 g. The drone weighs 777 g all up and lands level on
 // both skids, so each takes 0.777 kg x 250 m/s^2 / 2 = 97 N up through its sole.
 //
-// Geometry: ./geometry/landing_skid.step, exported from ../mechanical/body/landing_skid.part at
-// its defaults (the skid at y = 34 mm, a 3.5 mm rail). The struts' tops are bonded and screwed
-// to the belly, so they are held. `rail_thickness` in the part is the wall to change.
+// Geometry: ../mechanical/body/landing_skid.part, read directly at its defaults (the skid at
+// y = 34 mm, a 3.5 mm rail). The struts' tops are bonded and screwed to the belly, so they are
+// held. `rail_thickness` in the part is the wall to change; the study picks the change up on its
+// next run.
 //
 // Material: 30% glass-filled nylon, conditioned (it takes up moisture in service): E = 7.5 GPa,
 // 1360 kg/m^3. Its conditioned tensile strength is about 110 MPa; with a factor of 2 for weld
@@ -17,10 +18,10 @@
 // reach about 64 MPa, over the limit.
 
 import { nylon_gf30 } from "./landing_skid.materials.module"
+import { landing_skid } from "../mechanical/body/landing_skid.part"
 
 geometry skid {
-    file = "./geometry/landing_skid.step"
-    units = mm
+    design = landing_skid
     region body : solid { select name "landing_skid"; expect exactly_one }
     region mount : face { select name "mount"; expect one_or_more }
     region sole : face { select name "sole"; expect exactly_one }

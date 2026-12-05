@@ -227,7 +227,7 @@ yet reads "solve pending" and is updated when the result lands.
   scaled to a 12.4 mm depth, crown at 6.2 mm and keel at −6.2 mm. The beam now meets the knuckle
   with a 0.3 mm shoulder above and below, and keeps a constant depth out past the lugs. The
   widths (16 and 15.7 mm), the stations from x = 39.7 mm outboard, the pad and the bore are
-  unchanged. `simulation/geometry/arm_study.step` is re-exported from `arm_study.assembly`.
+  unchanged. The arm studies read `arm_study.assembly` directly, so they pick the change up.
 - **Evidence.**
   - Hand estimate: the station-by-station tip stiffness (fixed at the bore, load at the pad)
     falls 3.8 %, from 448 to 431 N/mm for the 90.6 mm rear arm, so the first flap mode falls

@@ -1,7 +1,7 @@
 // The folding arm and its hinge on a hard landing: the skids stop the body, and the motor pod at
 // the arm's tip keeps moving down until the arm stops it.
 //
-// Geometry: ./geometry/arm_study.step, exported from arm_study.assembly (the arm at its 88.2 mm
+// Geometry: arm_study.assembly, read directly at its defaults (the arm at its 88.2 mm
 // default and the motor pod on its pad; the check below takes the 90.6 mm rear arm). The hinge
 // pin carries the arm at the knuckle's bore (fixed here).
 //
@@ -13,10 +13,10 @@
 // lugs, 16.8 mm apart, carry the moment as a 54 N couple on the 4 mm pin.
 
 import { prepreg_carbon, pod_lumped } from "./arm_landing.materials.module"
+import { arm_study } from "./arm_study.assembly"
 
 geometry arm {
-    file = "./geometry/arm_study.step"
-    units = mm
+    design = arm_study
     interfaces = shared
     region arm : solid { select name "arm"; expect exactly_one }
     region pod : solid { select name "motor_pod"; expect exactly_one }

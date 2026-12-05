@@ -1,6 +1,6 @@
 // The ESC's thermal study geometry, as drone.assembly places it: the aluminium heatsink, the gap
-// pad on its pedestal and the ESC board (as its thermal plate) on its standoffs' tops. Exported
-// to geometry/esc_thermal.step for esc_thermal.fea.
+// pad on its pedestal and the ESC board (as its thermal plate) on its standoffs' tops. esc_thermal.fea
+// reads this assembly directly.
 import { esc_heatsink } from "../electrical/esc/esc_heatsink.part"
 import { thermal_pad } from "../electrical/esc/thermal_pad.part"
 import { esc_board_thermal } from "./esc_board_thermal.part"
