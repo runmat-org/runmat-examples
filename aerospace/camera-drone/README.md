@@ -40,7 +40,7 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    heatsink and the board stack. Its inputs set the fold and blade angles, and
    `drone_folded.assembly` sets them to stow the drone:
 
-   ```
+   ```assembly
    input fold_front : angle = 0 deg
    input fold_rear : angle = 0 deg
    ```
@@ -52,7 +52,7 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    file. An assembly places it with an `instance` line, and a drawing view names it as its
    model:
 
-   ```
+   ```assembly
    import { arm } from "../mechanical/arm/arm.part"
 
    instance arm : arm
@@ -74,7 +74,7 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    parts it imports: `runmat run simulation/arm_modal.fea`. `arm_modal.fea` fixes the arm at its pin bore and
    carries the motor pod as a lumped mass:
 
-   ```
+   ```fea
    analysis modes { structural modal { modes = 4 } retain basis }
    ```
 
