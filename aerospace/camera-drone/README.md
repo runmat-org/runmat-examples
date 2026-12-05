@@ -62,7 +62,7 @@ the change and the margin it reached. Hand checks are labeled "hand estimate" an
    flight controller's `buck_startup` transient checks the 5 V rail:
 
    ```circuit
-   measure v5 = { of = startup, average = "net.+5V", from = 1.4 ms, to = 1.6 ms, spec = { min = 4.85 V, max = 5.15 V } }
+   measure v5 = { of = startup, average = net."+5V", from = 1.4 ms, to = 1.6 ms, spec = { min = 4.85 V, max = 5.15 V } }
    ```
 
    The ESC's `current_sense` simulation checks the shunt filter's corner, and `gate_drive` checks
