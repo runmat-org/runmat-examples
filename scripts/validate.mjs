@@ -10,6 +10,8 @@
  * Captured runs: an example's pin, .artifacts/capture.json, must match its source (sourceSha256) and the
  * runtime pinned in runtime.json, so a changed source or a new runtime fails until the example is recaptured.
  * An example without a pin is a warning; `--require-runs` makes it an error once every example is captured.
+ * FEA examples (any example holding a .fea study) ship without a captured run: the user runs the study. A pin
+ * on one is an error, because its bundle would write the captured sources over the example's own.
  * The published bundles themselves are checked by the RunMat maintainers' capture tooling.
  */
 import { spawnSync } from "node:child_process";
@@ -124,8 +126,17 @@ for (const group of groups) {
   }
 }
 
+function hasFeaStudy(dir) {
+  return readdirSync(dir, { withFileTypes: true }).some((entry) =>
+    entry.isDirectory() ? !entry.name.startsWith(".") && hasFeaStudy(join(dir, entry.name)) : entry.name.endsWith(".fea"));
+}
+
 function checkPin(dir, where, example) {
   const pinPath = join(dir, PIN_PATH);
+  if (hasFeaStudy(dir)) {
+    if (existsSync(pinPath)) errors.push(`${where}: FEA examples ship without a captured run; delete ${PIN_PATH}`);
+    return;
+  }
   if (!existsSync(pinPath)) {
     (REQUIRE_RUNS ? errors : warnings).push(`${where}: no captured run (${PIN_PATH}); a maintainer captures it`);
     return;
