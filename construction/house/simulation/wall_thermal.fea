@@ -66,27 +66,16 @@ geometry wall {
 }
 
 // Temperature runs linearly through each flat layer, so one quadratic tetrahedron through a
-// paper layer holds it exactly. The papers and the finish coat are refined; the rest grades
-// out to 15 mm.
+// layer holds it exactly. `cells_across_gap = 1` sizes the elements on both faces of every layer
+// thinner than the 15 mm target to that layer's thickness: one element through each paper (0.794 mm),
+// the finish coat and the 5 mm slice. Away from those faces the mesh grades out to 15 mm.
 mesh wall on geometry.wall {
     tetrahedra {
         order = quadratic
         target_size = 15 mm
         maximum_deviation = 0.1 mm
         maximum_grading_ratio = 2.0
-
-        refine paper_outer {
-            on = geometry.wall.region.wrb_outer
-            target_size = 1.5 mm
-        }
-        refine paper_inner {
-            on = geometry.wall.region.wrb_inner
-            target_size = 1.5 mm
-        }
-        refine finish_coat {
-            on = geometry.wall.region.stucco_finish
-            target_size = 3 mm
-        }
+        cells_across_gap = 1
     }
 }
 
