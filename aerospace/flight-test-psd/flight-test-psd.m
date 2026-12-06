@@ -13,6 +13,7 @@ rng(7);
 
 fig = figure;
 grms = zeros(1, 3);
+margin = NaN;  margin_hz = NaN;     % set from the takeoff roll, the loudest point
 colors = [0.94 0.45 0.20; 0.31 0.55 1.00; 0.20 0.70 0.45];
 for k = 1:3
     w = randn(n, 1);
