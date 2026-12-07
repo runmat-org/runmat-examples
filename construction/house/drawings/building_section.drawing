@@ -56,7 +56,7 @@ drawing building_section {
                 "2X6 STUDS AT 16\" O.C. 11 7/8\" I-JOISTS ON FLUSH LVL BEAMS B AND C. 3/4\" SUBFLOOR.",
                 "FINK TRUSSES AT 24\" O.C., 6:12. STAIR: 16 RISERS AT 7 39/64\", 15 TREADS AT 10\".",
             ],
-            at = [0, 0] mm,
+            at = [618, 82] mm,
         )
     }
 
