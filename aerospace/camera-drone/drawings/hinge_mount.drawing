@@ -21,12 +21,12 @@ drawing hinge_mount {
         scale = 2/1
         projection = third_angle
 
-        view front = standard(orientation = front, model = hinge_mount, at = [150, 200] mm, display = hidden_lines)
+        view front = standard(orientation = front, model = hinge_mount, at = [150, 100] mm, display = hidden_lines)
         view top = projected(
             from = front,
             direction = up,
             model = hinge_mount,
-            at = [150, 105] mm,
+            at = [150, 200] mm,
             display = hidden_lines,
         )
         view iso = standard(orientation = isometric, model = hinge_mount, at = [330, 115] mm, display = visible_lines)
