@@ -1,0 +1,21 @@
+// The module as the studies see it: the tray, the gap pad and the cell stack, bonded where they
+// touch. The lid, the board and the brackets are left out; the lid's 1.7 kg and the board's
+// mass are small beside the 36 kg of cells. Exported as module_study.step for the static, modal
+// and thermal studies, with these names:
+//   solids  base (the tray), pad, cells
+//   faces   feet_bolts (the eight foot bolt bores), walls (the tray's four outer walls),
+//           cell_footprints (the cells' underside, on the pad)
+
+import { tray } from "./tray.part"
+import { gap_pad } from "./gap_pad.part"
+import { cell_stack } from "./cell_stack.part"
+
+assembly module_study {
+    instance tray : tray
+    instance pad : gap_pad = {
+        placement = offset(translation = [0 mm, 0 mm, 10 mm])
+    }
+    instance cells : cell_stack = {
+        placement = offset(translation = [0 mm, 0 mm, 14 mm])
+    }
+}

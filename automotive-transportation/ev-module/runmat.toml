@@ -1,0 +1,12 @@
+[package]
+name = "automotive-transportation-ev-module"
+version = "0.1.0"
+
+[sources]
+roots = ["."]
+
+[entrypoints.main]
+path = "module/ev_module.assembly"
+
+[desktop.artifacts]
+root = ".artifacts"

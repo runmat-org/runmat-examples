@@ -1,0 +1,57 @@
+// A generic 12-cell EV battery module: the cast tray, the thermal gap pad on its floor, the cell
+// stack on the pad, the bolted lid and the monitor board on top. The module stands on four steel
+// L-brackets from the bracket project next door, one under each foot; each bracket's upright
+// bolts to the vehicle's side rail. The tray is fixed, and fasten mates hold every other part on
+// its connector, so a change to the tray's floor or the pad's thickness moves the stack with it.
+
+import { tray } from "./tray.part"
+import { gap_pad } from "./gap_pad.part"
+import { cell_stack } from "./cell_stack.part"
+import { lid } from "./lid.part"
+import { bms } from "./bms/bms.circuit"
+import { l_bracket } from "../bracket"
+
+assembly ev_module {
+    instance tray : tray
+    instance pad : gap_pad = { fixed = false }
+    instance cells : cell_stack = { fixed = false }
+    instance lid : lid = { fixed = false }
+
+    // The monitor board, 220 x 120 mm, on 10 mm standoffs over the lid's centre.
+    instance bms : bms = {
+        placement = offset(translation = [-110 mm, -60 mm, 133 mm])
+    }
+
+    instance bracket_fl : l_bracket = { fixed = false }
+    instance bracket_rl : l_bracket = { fixed = false }
+    instance bracket_fr : l_bracket = { fixed = false }
+    instance bracket_rr : l_bracket = { fixed = false }
+
+    // The stack: pad on the tray floor (10 mm up), cells on the pad (4 mm thick), lid on the rim.
+    connector floor = { occurrence = [{ name = tray }], at = [0 mm, 0 mm, 10 mm] }
+    connector pad_bottom = { occurrence = [{ name = pad }] }
+    connector pad_top = { occurrence = [{ name = pad }], at = [0 mm, 0 mm, 4 mm] }
+    connector cells_bottom = { occurrence = [{ name = cells }] }
+    connector rim = { occurrence = [{ name = tray }], at = [0 mm, 0 mm, 120 mm] }
+    connector lid_bottom = { occurrence = [{ name = lid }] }
+
+    mate pad_on_floor = { kind = { mate = fasten }, a = floor, b = pad_bottom }
+    mate cells_on_pad = { kind = { mate = fasten }, a = pad_top, b = cells_bottom }
+    mate lid_on_rim = { kind = { mate = fasten }, a = rim, b = lid_bottom }
+
+    // The brackets: each one's seat (its origin) under a foot, with its base running inward
+    // under the foot and its upright 60 mm out from the tray wall, facing the rail.
+    connector foot_fl = { occurrence = [{ name = tray }], at = [240 mm, 235 mm, 0 mm], x = [0, -1, 0] }
+    connector foot_rl = { occurrence = [{ name = tray }], at = [-240 mm, 235 mm, 0 mm], x = [0, -1, 0] }
+    connector foot_fr = { occurrence = [{ name = tray }], at = [240 mm, -235 mm, 0 mm], x = [0, 1, 0] }
+    connector foot_rr = { occurrence = [{ name = tray }], at = [-240 mm, -235 mm, 0 mm], x = [0, 1, 0] }
+    connector seat_fl = { occurrence = [{ name = bracket_fl }] }
+    connector seat_rl = { occurrence = [{ name = bracket_rl }] }
+    connector seat_fr = { occurrence = [{ name = bracket_fr }] }
+    connector seat_rr = { occurrence = [{ name = bracket_rr }] }
+
+    mate bracket_fl_bolted = { kind = { mate = fasten }, a = foot_fl, b = seat_fl }
+    mate bracket_rl_bolted = { kind = { mate = fasten }, a = foot_rl, b = seat_rl }
+    mate bracket_fr_bolted = { kind = { mate = fasten }, a = foot_fr, b = seat_fr }
+    mate bracket_rr_bolted = { kind = { mate = fasten }, a = foot_rr, b = seat_rr }
+}

@@ -1,0 +1,28 @@
+// The thermal gap pad between the cells and the tray floor: 556 x 306 mm, 4 mm thick, 3 mm
+// wider than the cell block on every side. Its origin is the centre of its underside.
+
+import { gap_pad } from "../materials.module"
+
+part gap_pad {
+    input length : length = 556 mm
+    input width : length = 306 mm
+    input thickness : length = 4 mm
+
+    let hl = input.length / 2
+    let hw = input.width / 2
+
+    sketch pad_s on origin.xy {
+        s1 = line(start = [-let.hl, -let.hw], end = [let.hl, -let.hw])
+        s2 = line(start = [let.hl, -let.hw], end = [let.hl, let.hw])
+        s3 = line(start = [let.hl, let.hw], end = [-let.hl, let.hw])
+        s4 = line(start = [-let.hl, let.hw], end = [-let.hl, -let.hw])
+    }
+    feature pad = extrude(profile = sketch.pad_s, distance = input.thickness)
+
+    output gap_pad = {
+        body = feature.pad.body
+        material = gap_pad
+        part_number = "EVM-PAD-4"
+        label = "pad"
+    }
+}

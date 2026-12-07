@@ -1,0 +1,9 @@
+[package]
+name = "ev-module-bracket"
+version = "0.1.0"
+
+[sources]
+roots = ["."]
+
+[entrypoints.main]
+path = "l_bracket.part"

@@ -1,0 +1,110 @@
+// The module's monitor board: a 12-cell monitor measures every cell tap through an RC filter,
+// balances a cell by switching its internal balance switch across that cell's two filter
+// resistors, reads two cell thermistors and talks to the pack controller over an isolated
+// two-wire daisy chain. The cell taps come in on a 13-way harness header. The board is
+// 220 x 120 mm with four M3 mounting holes, on standoffs over the lid.
+//
+// Balancing: a cell at 3.7 V bleeds through two 39 ohm filter resistors, 3.7 / 78 = 47 mA, and
+// each resistor dissipates 0.047^2 x 39 = 0.09 W, about a third of its 0.25 W rating. Sense
+// filter: 39 ohm with 100 nF between neighboring taps, a corner of 1 / (2 pi x 78 x 100e-9) =
+// 20 kHz.
+import { "AFE-12S-QFP48", "R0603-100R", "R1206-39R", "R0603-10K", "C0603-100N-100V", "C0603-1U-16V", "C1206-1U-100V", "HDR-1X13", "HDR-1X04", "HDR-1X02", "MH-M3-PTH" } from "./bms_parts.module"
+
+circuit bms {
+    root = main
+    net_class sense = { track_width = "0.30 mm", clearance = "0.20 mm" }
+
+    sheet main {
+        component U1 : "AFE-12S-QFP48"
+        component J1 : "HDR-1X13"
+        component J2 : "HDR-1X02"
+        component J3 : "HDR-1X04"
+        component RV : "R0603-100R"
+        component CV : "C1206-1U-100V"
+        component CR : "C0603-1U-16V"
+        component RT1 : "R0603-10K"
+        component RT2 : "R0603-10K"
+        component RF0 : "R1206-39R"
+        component RF1 : "R1206-39R"
+        component RF2 : "R1206-39R"
+        component RF3 : "R1206-39R"
+        component RF4 : "R1206-39R"
+        component RF5 : "R1206-39R"
+        component RF6 : "R1206-39R"
+        component RF7 : "R1206-39R"
+        component RF8 : "R1206-39R"
+        component RF9 : "R1206-39R"
+        component RF10 : "R1206-39R"
+        component RF11 : "R1206-39R"
+        component RF12 : "R1206-39R"
+        component CF1 : "C0603-100N-100V"
+        component CF2 : "C0603-100N-100V"
+        component CF3 : "C0603-100N-100V"
+        component CF4 : "C0603-100N-100V"
+        component CF5 : "C0603-100N-100V"
+        component CF6 : "C0603-100N-100V"
+        component CF7 : "C0603-100N-100V"
+        component CF8 : "C0603-100N-100V"
+        component CF9 : "C0603-100N-100V"
+        component CF10 : "C0603-100N-100V"
+        component CF11 : "C0603-100N-100V"
+        component CF12 : "C0603-100N-100V"
+        component H1 : "MH-M3-PTH"
+        component H2 : "MH-M3-PTH"
+        component H3 : "MH-M3-PTH"
+        component H4 : "MH-M3-PTH"
+        net GND = { global = true, power_flag = true }
+        net S0 = { class = sense }
+        net S1 = { class = sense }
+        net S2 = { class = sense }
+        net S3 = { class = sense }
+        net S4 = { class = sense }
+        net S5 = { class = sense }
+        net S6 = { class = sense }
+        net S7 = { class = sense }
+        net S8 = { class = sense }
+        net S9 = { class = sense }
+        net S10 = { class = sense }
+        net S11 = { class = sense }
+        net S12 = { class = sense }
+        net VSTACK = { power_flag = true }
+        net VREG = { power_flag = true }
+        // Cell taps: J1 pin 1 is the stack's negative end (C0, the board ground), pin 13 its top.
+        connect [net.GND, J1.T0, RF0.P1, U1.GND, CV.P2, CR.P2, J3.P2, J3.P4]
+        connect [net.C1, J1.T1, RF1.P1]
+        connect [net.C2, J1.T2, RF2.P1]
+        connect [net.C3, J1.T3, RF3.P1]
+        connect [net.C4, J1.T4, RF4.P1]
+        connect [net.C5, J1.T5, RF5.P1]
+        connect [net.C6, J1.T6, RF6.P1]
+        connect [net.C7, J1.T7, RF7.P1]
+        connect [net.C8, J1.T8, RF8.P1]
+        connect [net.C9, J1.T9, RF9.P1]
+        connect [net.C10, J1.T10, RF10.P1]
+        connect [net.C11, J1.T11, RF11.P1]
+        connect [net.C12, J1.T12, RF12.P1, RV.P1]
+        // Each tap through its filter resistor to the monitor; each filter capacitor spans one cell.
+        connect [net.S0, RF0.P2, U1.VC0, CF1.P2]
+        connect [net.S1, RF1.P2, U1.VC1, CF1.P1, CF2.P2]
+        connect [net.S2, RF2.P2, U1.VC2, CF2.P1, CF3.P2]
+        connect [net.S3, RF3.P2, U1.VC3, CF3.P1, CF4.P2]
+        connect [net.S4, RF4.P2, U1.VC4, CF4.P1, CF5.P2]
+        connect [net.S5, RF5.P2, U1.VC5, CF5.P1, CF6.P2]
+        connect [net.S6, RF6.P2, U1.VC6, CF6.P1, CF7.P2]
+        connect [net.S7, RF7.P2, U1.VC7, CF7.P1, CF8.P2]
+        connect [net.S8, RF8.P2, U1.VC8, CF8.P1, CF9.P2]
+        connect [net.S9, RF9.P2, U1.VC9, CF9.P1, CF10.P2]
+        connect [net.S10, RF10.P2, U1.VC10, CF10.P1, CF11.P2]
+        connect [net.S11, RF11.P2, U1.VC11, CF11.P1, CF12.P2]
+        connect [net.S12, RF12.P2, U1.VC12, CF12.P1]
+        // Supply from the stack top through a 100 ohm filter; the regulator output feeds the
+        // thermistor pull-ups.
+        connect [net.VSTACK, RV.P2, CV.P1, U1.VSTACK]
+        connect [net.VREG, U1.VREG, CR.P1, RT1.P1, RT2.P1]
+        connect [net.TS1, U1.TS1, RT1.P2, J3.P1]
+        connect [net.TS2, U1.TS2, RT2.P2, J3.P3]
+        connect [net.COMP, U1.COMP, J2.P1]
+        connect [net.COMN, U1.COMN, J2.P2]
+        no_erc = [H1.MH, H2.MH, H3.MH, H4.MH]
+    }
+}

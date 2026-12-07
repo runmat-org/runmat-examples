@@ -1,0 +1,31 @@
+// The cell stack as one block: twelve 44 mm prismatic cells side by side with their spacers,
+// 550 x 300 x 100 mm. Its origin is the centre of its underside, which sits on the gap pad.
+
+import { cell_block } from "../materials.module"
+
+part cell_stack {
+    input length : length = 550 mm
+    input width : length = 300 mm
+    input height : length = 100 mm
+
+    let hl = input.length / 2
+    let hw = input.width / 2
+
+    sketch block_s on origin.xy {
+        s1 = line(start = [-let.hl, -let.hw], end = [let.hl, -let.hw])
+        s2 = line(start = [let.hl, -let.hw], end = [let.hl, let.hw])
+        s3 = line(start = [let.hl, let.hw], end = [-let.hl, let.hw])
+        s4 = line(start = [-let.hl, let.hw], end = [-let.hl, -let.hw])
+    }
+    feature block = extrude(profile = sketch.block_s, distance = input.height)
+
+    // The cells' underside, where their heat leaves through the pad into the tray floor.
+    region cell_footprints : face = { select = [feature.block.face.start], expect = one_or_more }
+
+    output cell_stack = {
+        body = feature.block.body
+        material = cell_block
+        part_number = "EVM-CELLS-12S"
+        label = "cells"
+    }
+}

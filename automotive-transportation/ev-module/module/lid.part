@@ -1,0 +1,43 @@
+// The lid: a flat 3 mm aluminium sheet the size of the tray, with six M5 clearance holes on
+// the walls' centre lines, where it bolts down. Its origin is the centre of its underside.
+
+import { aluminum_5052 } from "../materials.module"
+
+part lid {
+    input length : length = 600 mm
+    input width : length = 350 mm
+    input thickness : length = 3 mm
+    // The bolt line: the centre of the tray's 8 mm walls.
+    input bolt_y : length = 171 mm
+
+    let hl = input.length / 2
+    let hw = input.width / 2
+
+    sketch plate_s on origin.xy {
+        s1 = line(start = [-let.hl, -let.hw], end = [let.hl, -let.hw])
+        s2 = line(start = [let.hl, -let.hw], end = [let.hl, let.hw])
+        s3 = line(start = [let.hl, let.hw], end = [-let.hl, let.hw])
+        s4 = line(start = [-let.hl, let.hw], end = [-let.hl, -let.hw])
+    }
+    feature plate = extrude(profile = sketch.plate_s, distance = input.thickness)
+
+    feature bolt_holes = hole(
+        face = feature.plate.face.end,
+        at = {
+            h1 = point(-250 mm, input.bolt_y, input.thickness)
+            h2 = point(0 mm, input.bolt_y, input.thickness)
+            h3 = point(250 mm, input.bolt_y, input.thickness)
+            h4 = point(-250 mm, -input.bolt_y, input.thickness)
+            h5 = point(0 mm, -input.bolt_y, input.thickness)
+            h6 = point(250 mm, -input.bolt_y, input.thickness)
+        },
+        diameter = 5.5 mm,
+        through_all = true,
+    )
+
+    output lid = {
+        body = feature.plate.body
+        material = aluminum_5052
+        part_number = "EVM-LID-600"
+    }
+}

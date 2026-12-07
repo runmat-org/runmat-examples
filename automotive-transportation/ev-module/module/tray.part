@@ -1,0 +1,112 @@
+// The module tray: a plain cast-aluminium box, 600 x 350 x 120 mm, open at the top. Its 10 mm
+// floor is the cold-plate base the cells sit on; its walls are 8 mm. Four 50 x 50 x 10 mm feet
+// stick out from the long sides, each with two M6 clearance holes that bolt it to a mounting
+// bracket. The origin is the centre of the floor's underside, with x along the cell stack.
+
+import { aluminum_a356 } from "../materials.module"
+
+part tray {
+    input length : length = 600 mm
+    input width : length = 350 mm
+    input height : length = 120 mm
+    input wall : length = 8 mm
+    input floor : length = 10 mm
+    // Feet: centred at x = +/- foot_x, reaching foot_reach past each long side.
+    input foot_x : length = 240 mm
+    input foot_size : length = 50 mm
+    input foot_reach : length = 50 mm
+
+    let hl = input.length / 2
+    let hw = input.width / 2
+    let il = input.length / 2 - input.wall
+    let iw = input.width / 2 - input.wall
+    let fx = input.foot_size / 2
+    let fy = input.width / 2 + input.foot_reach
+
+    sketch box_s on origin.xy {
+        w1 = line(start = [-let.hl, -let.hw], end = [let.hl, -let.hw])
+        w2 = line(start = [let.hl, -let.hw], end = [let.hl, let.hw])
+        w3 = line(start = [let.hl, let.hw], end = [-let.hl, let.hw])
+        w4 = line(start = [-let.hl, let.hw], end = [-let.hl, -let.hw])
+    }
+    feature body = extrude(profile = sketch.box_s, distance = input.height)
+
+    feature floor_top = plane.offset(base = origin.xy, distance = input.floor)
+    sketch pocket_s on plane.floor_top {
+        p1 = line(start = [-let.il, -let.iw], end = [let.il, -let.iw])
+        p2 = line(start = [let.il, -let.iw], end = [let.il, let.iw])
+        p3 = line(start = [let.il, let.iw], end = [-let.il, let.iw])
+        p4 = line(start = [-let.il, let.iw], end = [-let.il, -let.iw])
+    }
+    feature pocket = extrude(
+        profile = sketch.pocket_s,
+        distance = input.height - input.floor,
+        mode = cut,
+    )
+
+    // The four feet, one rectangle each, at the floor's level.
+    sketch feet_s on origin.xy {
+        a1 = line(start = [input.foot_x - let.fx, let.hw], end = [input.foot_x + let.fx, let.hw])
+        a2 = line(start = [input.foot_x + let.fx, let.hw], end = [input.foot_x + let.fx, let.fy])
+        a3 = line(start = [input.foot_x + let.fx, let.fy], end = [input.foot_x - let.fx, let.fy])
+        a4 = line(start = [input.foot_x - let.fx, let.fy], end = [input.foot_x - let.fx, let.hw])
+        b1 = line(start = [-input.foot_x - let.fx, let.hw], end = [-input.foot_x + let.fx, let.hw])
+        b2 = line(start = [-input.foot_x + let.fx, let.hw], end = [-input.foot_x + let.fx, let.fy])
+        b3 = line(start = [-input.foot_x + let.fx, let.fy], end = [-input.foot_x - let.fx, let.fy])
+        b4 = line(start = [-input.foot_x - let.fx, let.fy], end = [-input.foot_x - let.fx, let.hw])
+        c1 = line(start = [input.foot_x - let.fx, -let.fy], end = [input.foot_x + let.fx, -let.fy])
+        c2 = line(start = [input.foot_x + let.fx, -let.fy], end = [input.foot_x + let.fx, -let.hw])
+        c3 = line(start = [input.foot_x + let.fx, -let.hw], end = [input.foot_x - let.fx, -let.hw])
+        c4 = line(start = [input.foot_x - let.fx, -let.hw], end = [input.foot_x - let.fx, -let.fy])
+        d1 = line(start = [-input.foot_x - let.fx, -let.fy], end = [-input.foot_x + let.fx, -let.fy])
+        d2 = line(start = [-input.foot_x + let.fx, -let.fy], end = [-input.foot_x + let.fx, -let.hw])
+        d3 = line(start = [-input.foot_x + let.fx, -let.hw], end = [-input.foot_x - let.fx, -let.hw])
+        d4 = line(start = [-input.foot_x - let.fx, -let.hw], end = [-input.foot_x - let.fx, -let.fy])
+    }
+    feature feet = extrude(profile = sketch.feet_s, distance = input.floor, mode = add)
+
+    // Two M6 clearance holes per foot, 18 mm out from the wall and 10 mm either side of the
+    // foot's centre: the bracket's base-hole pattern.
+    let hy = let.hw + 18 mm
+    feature foot_holes = hole(
+        face = feature.feet.face.end,
+        at = {
+            h1 = point(input.foot_x - 10 mm, let.hy, input.floor)
+            h2 = point(input.foot_x + 10 mm, let.hy, input.floor)
+            h3 = point(-input.foot_x - 10 mm, let.hy, input.floor)
+            h4 = point(-input.foot_x + 10 mm, let.hy, input.floor)
+            h5 = point(input.foot_x - 10 mm, -let.hy, input.floor)
+            h6 = point(input.foot_x + 10 mm, -let.hy, input.floor)
+            h7 = point(-input.foot_x - 10 mm, -let.hy, input.floor)
+            h8 = point(-input.foot_x + 10 mm, -let.hy, input.floor)
+        },
+        diameter = 6.6 mm,
+        through_all = true,
+    )
+
+    // The faces the studies name: the bolt bores that hold the module down, and the four outer
+    // walls that shed heat to the air.
+    region feet_bolts : face = {
+        select = [
+            feature.foot_holes.face.wall(h1), feature.foot_holes.face.wall(h2),
+            feature.foot_holes.face.wall(h3), feature.foot_holes.face.wall(h4),
+            feature.foot_holes.face.wall(h5), feature.foot_holes.face.wall(h6),
+            feature.foot_holes.face.wall(h7), feature.foot_holes.face.wall(h8),
+        ]
+        expect = one_or_more
+    }
+    region walls : face = {
+        select = [
+            feature.body.face.side(box_s.w1), feature.body.face.side(box_s.w2),
+            feature.body.face.side(box_s.w3), feature.body.face.side(box_s.w4),
+        ]
+        expect = one_or_more
+    }
+
+    output tray = {
+        body = feature.body.body
+        material = aluminum_a356
+        part_number = "EVM-TRAY-600"
+        label = "base"
+    }
+}

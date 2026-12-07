@@ -1,0 +1,79 @@
+// Materials of the battery module. Each carries its density, elastic constants and thermal
+// properties, so the static, modal and thermal studies all read the same records. Values are
+// typical handbook values, not design allowables.
+
+// Cast aluminium A356-T6 (the tray and its feet): E = 72.4 GPa, nu = 0.33, yield 165 MPa,
+// k = 151 W/m/K. Source: ASM Handbook Vol. 2, A356.0-T6 typical properties.
+material aluminum_a356 = {
+    mass_density = 2680 kg/m^3
+    elastic = { youngs_modulus = 72.4 GPa, poisson_ratio = 0.33 }
+    thermal = {
+        reference_temperature = 298.15 K
+        modulus_temperature_coefficient = 0 K^-1
+        expansion_coefficient = 0.0000214 K^-1
+        conductivity = 151 W/m/K
+        specific_heat = 963 J/kg/K
+    }
+    color = "#c7ccd4"
+}
+
+// Sheet aluminium 5052-H32 (the lid): E = 70.3 GPa, nu = 0.33, yield 193 MPa, k = 138 W/m/K.
+material aluminum_5052 = {
+    mass_density = 2680 kg/m^3
+    elastic = { youngs_modulus = 70.3 GPa, poisson_ratio = 0.33 }
+    thermal = {
+        reference_temperature = 298.15 K
+        modulus_temperature_coefficient = 0 K^-1
+        expansion_coefficient = 0.0000238 K^-1
+        conductivity = 138 W/m/K
+        specific_heat = 880 J/kg/K
+    }
+    color = "#b9bec6"
+}
+
+// The cell stack as one homogenized block: 12 prismatic cells of about 3.0 kg, 36 kg in the
+// 550 x 300 x 100 mm block, 2180 kg/m^3. Stiffness is an effective value for stacked
+// electrode layers, and the conductivity is the in-plane value (about 1 W/m/K through the
+// layers); both are isotropic here, so the block is stiffer and spreads heat better across
+// the stack than real cells do.
+material cell_block = {
+    mass_density = 2180 kg/m^3
+    elastic = { youngs_modulus = 3 GPa, poisson_ratio = 0.3 }
+    thermal = {
+        reference_temperature = 298.15 K
+        modulus_temperature_coefficient = 0 K^-1
+        expansion_coefficient = 0.00002 K^-1
+        conductivity = 15 W/m/K
+        specific_heat = 1000 J/kg/K
+    }
+    color = "#3a5f8a"
+}
+
+// Silicone thermal gap pad under the cells: k = 3 W/m/K, a soft solid (E about 5 MPa).
+material gap_pad = {
+    mass_density = 3100 kg/m^3
+    elastic = { youngs_modulus = 5 MPa, poisson_ratio = 0.45 }
+    thermal = {
+        reference_temperature = 298.15 K
+        modulus_temperature_coefficient = 0 K^-1
+        expansion_coefficient = 0.0002 K^-1
+        conductivity = 3 W/m/K
+        specific_heat = 1000 J/kg/K
+    }
+    color = "#e0d7c6"
+}
+
+// FR-4 glass-epoxy laminate (the monitor board): E = 22 GPa in plane, k = 0.3 W/m/K through
+// the thickness.
+material fr4 = {
+    mass_density = 1850 kg/m^3
+    elastic = { youngs_modulus = 22 GPa, poisson_ratio = 0.15 }
+    thermal = {
+        reference_temperature = 298.15 K
+        modulus_temperature_coefficient = 0 K^-1
+        expansion_coefficient = 0.000014 K^-1
+        conductivity = 0.3 W/m/K
+        specific_heat = 1100 J/kg/K
+    }
+    color = "#2f6b3a"
+}
