@@ -52,7 +52,7 @@ drawing display_unit {
                 "CASE: 6061-T6, CHROMATE CONVERSION COAT, BACK UNPAINTED FOR COOLING.",
                 "SEE ELECTRICAL/DISPLAY_UNIT FOR THE BOARD'S SCHEMATIC AND LAYOUT.",
             ],
-            at = [0, 0] mm,
+            at = [26, 44] mm,
         )
     }
 

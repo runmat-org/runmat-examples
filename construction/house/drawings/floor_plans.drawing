@@ -65,7 +65,7 @@ drawing floor_plans {
                 "EXTERIOR WALLS 2X6 WITH 7/8\" STUCCO; PARTITIONS 2X4 WITH 1/2\" GYPSUM EACH SIDE.",
                 "ROOM SIZES: DESIGN-NOTES.MD, FLOOR PLAN. MEP NOT SHOWN.",
             ],
-            at = [0, 0] mm,
+            at = [659, 68] mm,
         )
     }
 

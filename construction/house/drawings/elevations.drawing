@@ -49,7 +49,7 @@ drawing elevations {
                 "ROOF: 6:12 GABLE, RIDGE EAST-WEST. 7/8\" THREE-COAT STUCCO WALLS.",
                 "ELECTRICAL ONE-LINE AND PANEL SCHEDULE: MEP/ELECTRICAL/SERVICE.CIRCUIT.",
             ],
-            at = [0, 0] mm,
+            at = [641, 82] mm,
         )
     }
 

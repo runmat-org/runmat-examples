@@ -59,7 +59,7 @@ drawing airliner {
                 "DIMENSIONS IN MILLIMETERS UNLESS STATED.",
                 "THIRD-ANGLE PROJECTION.",
             ],
-            at = [0, 0] mm,
+            at = [190, 54] mm,
         )
     }
 

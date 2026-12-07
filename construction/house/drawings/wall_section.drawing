@@ -45,7 +45,7 @@ drawing wall_section {
                 "METAL LATH AND VAPOR RETARDER ARE THINNER THAN THE DRAWN LINES; NOT MODELED.",
                 "DIMENSIONS IN FEET AND INCHES.",
             ],
-            at = [0, 0] mm,
+            at = [367, 67] mm,
         )
     }
 
