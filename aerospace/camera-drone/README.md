@@ -21,8 +21,8 @@ A camera drone couples mechanical, electrical and thermal requirements in a smal
 - **Thrust.** The props must give a 2:1 thrust-to-weight ratio at full throttle, so the drone can
   climb, brake and hold station in gusts.
 - **Arm stiffness.** The arm's first flap mode has to sit above 1.2 × the full-throttle blade-pass
-  frequency, so the props don't drive the arm at resonance. The check in `arm_modal.fea` keeps a
-  476 Hz target.
+  frequency, so the props don't drive the arm at resonance. With the 174 mm props at 11,030 rpm the
+  two-blade pass is 368 Hz, so the check in `arm_modal.fea` keeps a 442 Hz target.
 - **Landing.** Each skid carries a 1 m/s touchdown, 250 m/s² when stopped over 2 mm of compliance,
   with stress under 55 MPa: the conditioned strength of 30 % glass-filled nylon, about 110 MPa,
   over a factor of 2.
@@ -93,19 +93,19 @@ These results are recorded in DESIGN-NOTES.md:
 | ESC current-sense corner | 15.92 kHz | 14–18 kHz | solved |
 | Landing skid, 3.5 mm rail | 23.9 MPa peak von Mises | 55 MPa | solved |
 | Gimbal yaw arm, 3.5 mm drop | 76.3 MPa element peak | 184 MPa | solved |
-| Arm first flap mode | 499 Hz | 476 Hz | hand estimate |
+| Arm first flap mode | 499 Hz | 442 Hz | hand estimate |
 | ESC board, worst edge bridge | about 65 °C | 85 °C | hand estimate |
 
 The arm and ESC thermal studies are set up in `simulation/` with their results pending, and the
 notes say so for each one. The arm stiffness drove the change from a 0/90 laminate (E = 65 GPa,
-first mode about 433 Hz) to the 0-dominated layup at 90 GPa. The ESC cooling drove the change from
-polycarbonate bosses, a conduction path of about 258 K/W, to an aluminum belly heatsink with 14
-fins in the props' downwash.
+first mode about 433 Hz) to the 0-dominated layup at 90 GPa, when the target was 476 Hz for the
+166 mm props. The ESC cooling drove the change from polycarbonate bosses, a conduction path of
+about 258 K/W, to an aluminum belly heatsink with 14 fins in the props' downwash.
 
 ## What to try
 
 1. Change the arm laminate's modulus and density in `simulation/arm_modal.materials.module`, run
-   `simulation/arm_modal.fea`, and compare the first flap mode with the 476 Hz target.
+   `simulation/arm_modal.fea`, and compare the first flap mode with the 442 Hz target.
 2. Change phase A's current-sense filter capacitor (`CISA` in the `channel` sheet of
    `electrical/esc/esc.circuit`) from 10 nF to 22 nF. The corner is 1 / (2π · R · C), so 1 kΩ with
    22 nF gives 7.23 kHz, outside the 14–18 kHz spec. Re-run `current_sense` and read its measures.

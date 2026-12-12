@@ -5,6 +5,18 @@ what changed and the margin that resulted. Hand checks are labelled "hand estima
 from a study or simulation in this folder is labelled "solved". An entry whose study has not run
 yet reads "solve pending" and is updated when the result lands.
 
+## 2026-12-12: Arm first-mode target follows the 174 mm props: 476 → 442 Hz
+
+- **Requirement.** The arm's first flap mode must sit above 1.2 × the full-throttle blade pass.
+- **Problem.** The front-props entry (2026-11-06) moved to 174 mm props, which reach 2:1
+  thrust-to-weight at 11,030 rpm, so the two-blade pass fell from 397 Hz to 368 Hz. The README and
+  the arm-root entry (2026-11-07) still quoted the 476 Hz target from the 166 mm props.
+- **Change.** The target is 1.2 × 368 Hz = 442 Hz everywhere: the README's requirement, results
+  table and "What to try", the arm's NOTES.md, the comments in `arm_modal.fea`, and the arm-root
+  entry. The arm stays at the [0/0/90/0]s layup, 90 GPa.
+- **Result.** The arm-root hand estimate, 499 Hz for the 90.6 mm rear arm, is 1.36 × the blade
+  pass. The 0/90 laminate's 433 Hz hand estimate (65 GPa) would now sit just under the target.
+
 ## 2026-11-14: Gimbal yaw arm: a plain L-plate → a machined arm with a real motor seat
 
 - **Requirement.** The yaw arm (CD-GB-520) hangs the roll motor, yoke, pitch motor, camera and
@@ -216,8 +228,8 @@ yet reads "solve pending" and is updated when the result lands.
 ## 2026-11-07: Arm root: a 0.3 mm shoulder at the knuckle
 
 - **Requirement.** Where the beam leaves the hinge knuckle, the arm needs one clear step so the
-  joint can be moulded and inspected, and the first flap mode must stay above 476 Hz
-  (1.2 × the 397 Hz full-throttle blade pass).
+  joint can be moulded and inspected, and the first flap mode must stay above 442 Hz
+  (1.2 × the 368 Hz full-throttle blade pass of the 174 mm props).
 - **Problem.** The beam's first two stations were 13 mm deep at x = 4 mm and 12.76 mm at x = 9 mm.
   Where the beam crossed the knuckle's R7 wall (x = 7 mm) its crown sat about 0.07 mm under the
   knuckle's 6.5 mm top face, and its keel the same distance above the bottom face: a sliver of
@@ -235,8 +247,8 @@ yet reads "solve pending" and is updated when the result lands.
     section modulus falls about 9 %, so the landing bending stress at the root rises from
     about 3.0 to 3.3 MPa.
   - Study: `arm_modal.fea` on the re-exported geometry; solve pending.
-- **Result.** First flap mode 499 Hz (hand estimate) against the 476 Hz target, 1.26 × the
-  397 Hz blade pass.
+- **Result.** First flap mode 499 Hz (hand estimate) against the 442 Hz target, 1.36 × the
+  368 Hz blade pass.
 
 ## 2026-11-06: ESC current sense: one shared shunt → a shunt in each low side
 
