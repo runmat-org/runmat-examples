@@ -4,10 +4,10 @@
 // with J2 plasticity and linear isotropic hardening.
 
 import { mild_steel } from "./materials.module"
+import { beam } from "./beam.part"
 
 geometry beam {
-    file = "./geometry/cantilever.step"
-    units = mm
+    design = beam
     region body : solid { select name "Beam"; expect exactly_one }
     region fixed_end : face { select name "Fixed end"; expect exactly_one }
     region loaded_end : face { select name "Loaded end"; expect exactly_one }

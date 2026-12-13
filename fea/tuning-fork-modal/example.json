@@ -4,7 +4,7 @@
   "pickerTitle": "Tuning fork modes",
   "pickerLine": "FEA studies",
   "line": "An FEA study of a steel tuning fork's natural modes.",
-  "description": "A modal study of a steel tuning fork: imports the fork's STEP geometry, meshes it, and solves its natural frequencies and mode shapes.",
+  "description": "A modal study of a steel tuning fork: reads the fork from a RunMat part file, meshes it, and solves its natural frequencies and mode shapes.",
   "topic": "fea",
   "topicLabel": "FEA studies",
   "group": null,

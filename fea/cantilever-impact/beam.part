@@ -1,0 +1,22 @@
+// The steel cantilever beam, 1000 x 100 x 100 mm: x runs along the beam from the fixed end
+// (x = 0) to the loaded end (x = 1000 mm); y and z span the 100 mm square section from 0.
+
+part beam {
+    input length : length = 1000 mm
+    input width : length = 100 mm
+    input height : length = 100 mm
+
+    // The section in the y-z plane; the extrusion runs along +x.
+    sketch section on origin.yz {
+        l1 = line(start = [0 mm, 0 mm], end = [input.width, 0 mm])
+        l2 = line(start = [input.width, 0 mm], end = [input.width, input.height])
+        l3 = line(start = [input.width, input.height], end = [0 mm, input.height])
+        l4 = line(start = [0 mm, input.height], end = [0 mm, 0 mm])
+    }
+    feature body = extrude(profile = sketch.section, distance = input.length)
+
+    region fixed_end : face = { select = [feature.body.face.start], expect = exactly_one, label = "Fixed end" }
+    region loaded_end : face = { select = [feature.body.face.end], expect = exactly_one, label = "Loaded end" }
+
+    output beam = { body = feature.body.body, label = Beam }
+}

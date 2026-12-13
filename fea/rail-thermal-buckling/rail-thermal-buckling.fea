@@ -8,10 +8,10 @@
 // mm^4) dT_cr = 6.85 K: the run's load factor should read 0.685.
 
 import { steel_s275 } from "./materials.module"
+import { rail } from "./rail.part"
 
 geometry rail {
-    file = "./geometry/rail.step"
-    units = mm
+    design = rail
     region body : solid { select name "Rail"; expect exactly_one }
     region end_a : face { select name "End A"; expect exactly_one }
     region end_b : face { select name "End B"; expect exactly_one }

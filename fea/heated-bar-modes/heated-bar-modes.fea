@@ -8,10 +8,10 @@
 // the cold mode 1 at 531.7 Hz (the solid model reads lower, with shear); hot, about 512 Hz.
 
 import { steel_s275 } from "./materials.module"
+import { bar } from "./bar.part"
 
 geometry bar {
-    file = "./geometry/heated-bar.step"
-    units = mm
+    design = bar
     region body : solid { select name "Bar"; expect exactly_one }
     region end_a : face { select name "End A"; expect exactly_one }
     region end_b : face { select name "End B"; expect exactly_one }

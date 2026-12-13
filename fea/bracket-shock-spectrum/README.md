@@ -30,7 +30,7 @@ The spectrum here, along the wall (Y):
 
 ## How the study works
 
-1. **Geometry and mesh.** `geometry/bracket.step` is the bracket of the
+1. **Geometry and mesh.** `bracket.part` draws the bracket of the
    [wall-hook load study](../bracket-hook-load), with body `WallHook_30mm` and faces
    `Mounting holes`. Linear tetrahedra at 6 mm.
 
@@ -95,7 +95,7 @@ peak of each quantity separately, so the fields do not show the bracket at one i
 
 - `bracket-shock-spectrum.fea`: the modal and response spectrum study.
 - `materials.module`: the material the study imports, `steel`.
-- `geometry/bracket.step`: the bracket as STEP, with the body and mounting-hole names the study selects.
+- `bracket.part`: the bracket's geometry, with the body and mounting-hole names the study selects.
 - `runmat.toml`: the project file.
 
 ## Related

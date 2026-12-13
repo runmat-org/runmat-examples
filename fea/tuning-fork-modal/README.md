@@ -3,7 +3,7 @@
 [![Open in RunMat](https://runmat.com/badges/open-in-runmat.svg)](https://runmat.com/sandbox?example=tuning-fork-modal&run=0)
 
 This study finds the first two natural frequencies and mode shapes of a steel tuning fork held at
-the end of its stem. It imports the fork from a STEP file, meshes it with quadratic tetrahedra and
+the end of its stem. It reads the fork from a RunMat part file, meshes it with quadratic tetrahedra and
 solves the modal eigenproblem. Mode 1 is at 364.67 Hz and mode 2 at 475.17 Hz.
 
 <img alt="Mode 1 of the steel tuning fork, colored by relative amplitude, solved in RunMat" src=".artifacts/thumbnail.webp">
@@ -23,8 +23,8 @@ held. No load is applied.
 
 A `.fea` file describes the study in blocks. This one has five:
 
-1. **Geometry.** The fork comes from `geometry/tuning-fork.step`. Regions are picked by the names
-   stored in the CAD file, and each selection states how many entities it expects to find:
+1. **Geometry.** The fork comes from `tuning_fork.part`. Regions are picked by the names
+   the part gives its body and faces, and each selection states how many entities it expects to find:
 
    ```
    region body : solid { select name "Tuning fork"; expect exactly_one }
@@ -71,7 +71,7 @@ structure moves, not how far. The tips of the tines move most, and the stem bare
 
 - `tuning-fork-modal.fea`: the study: geometry, mesh, material, model and the modal analysis.
 - `materials.module`: the material the study imports, `steel`.
-- `geometry/tuning-fork.step`: the fork's geometry, with its body and its fixed end face named.
+- `tuning_fork.part`: the fork's geometry, with its body and its fixed end face named.
 - `tuning-fork-setup.svg`: a sketch of the setup.
 - `runmat.toml`: the project file.
 

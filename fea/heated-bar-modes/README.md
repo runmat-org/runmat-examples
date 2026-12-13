@@ -28,7 +28,7 @@ The ratio is the quantity to compare.
 
 ## How the study works
 
-1. **Geometry and mesh.** `geometry/heated-bar.step` names the body `Bar` and the faces `End A`
+1. **Geometry and mesh.** `bar.part` draws the bar and names the body `Bar` and the faces `End A`
    and `End B`. Quadratic tetrahedra at a 50 mm target size.
 
 2. **Material.** S275 steel: E = 210 GPa, ν = 0.3, ρ = 7,850 kg/m³, α = 12 × 10⁻⁶ /K
@@ -71,7 +71,7 @@ largest motion at the middle. To read the thermal effect, run the same study wit
 
 - `heated-bar-modes.fea`: the study: geometry, mesh, material, clamps, end temperatures and the three analysis steps, with its hand check in the header.
 - `materials.module`: the material the study imports, `steel_s275`.
-- `geometry/heated-bar.step`: the bar as STEP, with the body and both ends named.
+- `bar.part`: the bar's geometry, with its body and end faces named.
 - `runmat.toml`: the project file.
 
 ## Related

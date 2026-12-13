@@ -1,0 +1,149 @@
+// A wall-hook bracket in steel, 40 x 50 x 35 mm. A 3 mm base plate is screwed to the wall at
+// three countersunk holes (3 mm bores, 90 degree countersinks to 6 mm). A wedge-shaped body
+// with 3 mm walls rises from the plate to a hook lip; its open, sloping top shows three
+// pockets, split by two ribs that run from the front corners to the back wall. The hook hangs
+// on the hook seat, the 34 mm wide back face below the lip.
+//
+// The plate's wall face lies on z = 0 and the bracket is symmetric about x = 0. The back face
+// (the hook seat) is y = 20 mm, the lip reaches y = 30 mm and z = 35 mm, and the front face is
+// y = -20 mm. The slope runs from the plate's front edge (y = -20 mm, z = 3 mm) to the top face
+// (y = 17 mm, z = 35 mm). The pockets' floors are the plate's inner face, z = 3 mm.
+
+part bracket {
+    // The side profile, (y, z) on the y-z plane at x = -20 mm, extruded 40 mm along +x.
+    feature left_side = plane.offset(base = origin.yz, distance = -20 mm)
+    sketch profile on plane.left_side {
+        wall = line(start = [-20 mm, 0 mm], end = [20 mm, 0 mm])
+        seat = line(start = [20 mm, 0 mm], end = [20 mm, 30 mm])
+        underside = line(start = [20 mm, 30 mm], end = [30 mm, 30 mm])
+        lip = line(start = [30 mm, 30 mm], end = [30 mm, 35 mm])
+        top = line(start = [30 mm, 35 mm], end = [17 mm, 35 mm])
+        slope = line(start = [17 mm, 35 mm], end = [-20 mm, 3 mm])
+        front = line(start = [-20 mm, 3 mm], end = [-20 mm, 0 mm])
+    }
+    feature body = extrude(profile = sketch.profile, distance = 40 mm)
+
+    // The front corners are rounded 5 mm in plan, from the wall face up to the slope.
+    feature below = plane.offset(base = origin.xy, distance = -1 mm)
+    sketch corners on plane.below {
+        l_a = line(start = [-21 mm, -21 mm], end = [-15 mm, -21 mm])
+        l_b = line(start = [-15 mm, -21 mm], end = [-15 mm, -20 mm])
+        l_arc = arc(center = [-15 mm, -15 mm], start = [-20 mm, -15 mm], end = [-15 mm, -20 mm])
+        l_c = line(start = [-20 mm, -15 mm], end = [-21 mm, -15 mm])
+        l_d = line(start = [-21 mm, -15 mm], end = [-21 mm, -21 mm])
+        r_a = line(start = [21 mm, -21 mm], end = [21 mm, -15 mm])
+        r_b = line(start = [21 mm, -15 mm], end = [20 mm, -15 mm])
+        r_arc = arc(center = [15 mm, -15 mm], start = [15 mm, -20 mm], end = [20 mm, -15 mm])
+        r_c = line(start = [15 mm, -20 mm], end = [15 mm, -21 mm])
+        r_d = line(start = [15 mm, -21 mm], end = [21 mm, -21 mm])
+    }
+    feature front_corners = extrude(profile = sketch.corners, distance = 40 mm, mode = cut)
+
+    // The back corners are rounded 3 mm and the lip's corners 7 mm; a 1 mm chamfer breaks the
+    // edge between the hook seat and the lip's underside.
+    feature back_corners = fillet(
+        edges = [
+            edges_between(feature.body.face.side(profile.seat), feature.body.face.start),
+            edges_between(feature.body.face.side(profile.seat), feature.body.face.end),
+        ],
+        radius = 3 mm,
+    )
+    feature lip_corners = fillet(
+        edges = [
+            edges_between(feature.body.face.side(profile.lip), feature.body.face.start),
+            edges_between(feature.body.face.side(profile.lip), feature.body.face.end),
+        ],
+        radius = 7 mm,
+    )
+    feature seat_edge = chamfer(
+        edges = [edges_between(feature.body.face.side(profile.seat), feature.body.face.side(profile.underside))],
+        distance = 1 mm,
+    )
+
+    // Three pockets down to the plate, cut from z = 3 mm through the open top. The ribs between
+    // them run from the front corners to the back wall; the pockets' corners are rounded 2 mm,
+    // and 5 mm at the back corners.
+    feature floor = plane.offset(base = origin.xy, distance = 3 mm)
+    sketch left_pocket on plane.floor {
+        a1 = arc(center = [-15 mm, -6.66039435164159 mm], start = [-17 mm, -6.66039435164159 mm], end = [-13.1947926375931 mm, -7.52133940140489 mm])
+        l1 = line(start = [-13.1947926375931 mm, -7.52133940140489 mm], end = [-2.86445071604096 mm, 14.1390549502367 mm])
+        a2 = arc(center = [-4.66965807844786 mm, 15 mm], start = [-2.86445071604096 mm, 14.1390549502367 mm], end = [-4.66965807844786 mm, 17 mm])
+        l2 = line(start = [-4.66965807844786 mm, 17 mm], end = [-12 mm, 17 mm])
+        a3 = arc(center = [-12 mm, 12 mm], start = [-12 mm, 17 mm], end = [-17 mm, 12 mm])
+        l3 = line(start = [-17 mm, 12 mm], end = [-17 mm, -6.66039435164159 mm])
+    }
+    sketch middle_pocket on plane.floor {
+        a1 = arc(center = [-12.3089816628049 mm, -15 mm], start = [-14.1089443104519 mm, -14.128143092546 mm], end = [-12.3089816628049 mm, -17 mm])
+        l1 = line(start = [-12.3089816628049 mm, -17 mm], end = [12.3089816628049 mm, -17 mm])
+        a2 = arc(center = [12.3089816628049 mm, -15 mm], start = [12.3089816628049 mm, -17 mm], end = [14.1089443104519 mm, -14.128143092546 mm])
+        l2 = line(start = [14.1089443104519 mm, -14.128143092546 mm], end = [1.79996264764708 mm, 11.283948082277 mm])
+        a3 = arc(center = [0 mm, 10.412091174823 mm], start = [1.79996264764708 mm, 11.283948082277 mm], end = [-1.79996264764708 mm, 11.283948082277 mm])
+        l3 = line(start = [-1.79996264764708 mm, 11.283948082277 mm], end = [-14.1089443104519 mm, -14.128143092546 mm])
+    }
+    sketch right_pocket on plane.floor {
+        a1 = arc(center = [15 mm, -6.66039435164159 mm], start = [13.1947926375931 mm, -7.52133940140489 mm], end = [17 mm, -6.66039435164159 mm])
+        l1 = line(start = [17 mm, -6.66039435164159 mm], end = [17 mm, 12 mm])
+        a2 = arc(center = [12 mm, 12 mm], start = [17 mm, 12 mm], end = [12 mm, 17 mm])
+        l2 = line(start = [12 mm, 17 mm], end = [4.66965807844786 mm, 17 mm])
+        a3 = arc(center = [4.66965807844786 mm, 15 mm], start = [4.66965807844786 mm, 17 mm], end = [2.86445071604096 mm, 14.1390549502367 mm])
+        l3 = line(start = [2.86445071604096 mm, 14.1390549502367 mm], end = [13.1947926375931 mm, -7.52133940140489 mm])
+    }
+    feature left_cut = extrude(profile = sketch.left_pocket, distance = 40 mm, mode = cut)
+    feature middle_cut = extrude(profile = sketch.middle_pocket, distance = 40 mm, mode = cut)
+    feature right_cut = extrude(profile = sketch.right_pocket, distance = 40 mm, mode = cut)
+
+    // A 1 mm chamfer runs round each pocket's floor.
+    feature pocket_floors = chamfer(
+        edges = [
+            edges_between(feature.left_cut.face.start, feature.left_cut.face.side(left_pocket.l3)),
+            edges_between(feature.middle_cut.face.start, feature.middle_cut.face.side(middle_pocket.l1)),
+            edges_between(feature.right_cut.face.start, feature.right_cut.face.side(right_pocket.l1)),
+        ],
+        distance = 1 mm,
+    )
+
+    // The screw holes: 3 mm bores with 90 degree countersinks to 6 mm in the pockets' floors.
+    feature left_hole = hole(
+        face = feature.left_cut.face.start,
+        at = { a = point(-12 mm, 12 mm, 3 mm) },
+        diameter = 3 mm,
+        through_all = true,
+        form = countersink(diameter = 6 mm, angle = 90 deg),
+    )
+    feature right_hole = hole(
+        face = feature.right_cut.face.start,
+        at = { b = point(12 mm, 12 mm, 3 mm) },
+        diameter = 3 mm,
+        through_all = true,
+        form = countersink(diameter = 6 mm, angle = 90 deg),
+    )
+    feature middle_hole = hole(
+        face = feature.middle_cut.face.start,
+        at = { c = point(0 mm, -12 mm, 3 mm) },
+        diameter = 3 mm,
+        through_all = true,
+        form = countersink(diameter = 6 mm, angle = 90 deg),
+    )
+
+    region hook_seat : face = { select = [feature.body.face.side(profile.seat)], expect = exactly_one, label = "Hook seat" }
+    region top_face : face = { select = [feature.body.face.side(profile.top)], expect = exactly_one, label = "Top face" }
+    region mounting_holes : face = {
+        select = [
+            feature.left_hole.face.wall(a),
+            feature.left_hole.face.countersink(a),
+            feature.right_hole.face.wall(b),
+            feature.right_hole.face.countersink(b),
+            feature.middle_hole.face.wall(c),
+            feature.middle_hole.face.countersink(c),
+        ]
+        expect = one_or_more
+        label = "Mounting holes"
+    }
+    region corner_fillets : face = {
+        select = [feature.left_cut.face.side(left_pocket.a3), feature.right_cut.face.side(right_pocket.a2)]
+        expect = one_or_more
+        label = "Corner fillets"
+    }
+
+    output bracket = { body = feature.body.body, label = "WallHook_30mm" }
+}

@@ -5,10 +5,10 @@
 //     T_max = T_end + q''' L^2 / (8 k) = 20 + 1e6 * 0.1^2 / (8 * 16.2) = 97.2 C.
 
 import { stainless_304 } from "./materials.module"
+import { heater_rod } from "./heater_rod.part"
 
 geometry rod {
-    file = "./geometry/heater-rod.step"
-    units = mm
+    design = heater_rod
     region body : solid { select name "Heater rod"; expect exactly_one }
     region end_a : face { select name "End A"; expect exactly_one }
     region end_b : face { select name "End B"; expect exactly_one }

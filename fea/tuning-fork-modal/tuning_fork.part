@@ -1,0 +1,31 @@
+// The steel tuning fork, 6 mm thick: a 8 mm wide stem 25 mm long, a 36 mm wide bridge 10 mm
+// deep, and two 8 mm wide tines that rise to z = 100 mm with a 20 mm gap between them. The
+// fork's outline lies in the x-z plane, symmetric about x = 0, and spans y = -3 to 3 mm. The
+// stem's foot (z = 0) is the fixed end.
+
+part tuning_fork {
+    input thickness : length = 6 mm
+
+    // The outline on the z-x plane (z, x on it), 3 mm behind the x-z plane; the extrusion runs
+    // along +y.
+    feature back = plane.offset(base = origin.zx, distance = -input.thickness / 2)
+    sketch outline on plane.back {
+        foot = line(start = [0 mm, -4 mm], end = [0 mm, 4 mm])
+        stem_r = line(start = [0 mm, 4 mm], end = [25 mm, 4 mm])
+        bridge_r = line(start = [25 mm, 4 mm], end = [25 mm, 18 mm])
+        tine_r_out = line(start = [25 mm, 18 mm], end = [100 mm, 18 mm])
+        tine_r_tip = line(start = [100 mm, 18 mm], end = [100 mm, 10 mm])
+        tine_r_in = line(start = [100 mm, 10 mm], end = [35 mm, 10 mm])
+        crotch = line(start = [35 mm, 10 mm], end = [35 mm, -10 mm])
+        tine_l_in = line(start = [35 mm, -10 mm], end = [100 mm, -10 mm])
+        tine_l_tip = line(start = [100 mm, -10 mm], end = [100 mm, -18 mm])
+        tine_l_out = line(start = [100 mm, -18 mm], end = [25 mm, -18 mm])
+        bridge_l = line(start = [25 mm, -18 mm], end = [25 mm, -4 mm])
+        stem_l = line(start = [25 mm, -4 mm], end = [0 mm, -4 mm])
+    }
+    feature body = extrude(profile = sketch.outline, distance = input.thickness)
+
+    region fixed_end : face = { select = [feature.body.face.side(outline.foot)], expect = exactly_one, label = "Fixed end" }
+
+    output tuning_fork = { body = feature.body.body, label = "Tuning fork" }
+}

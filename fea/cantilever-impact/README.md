@@ -48,7 +48,7 @@ The beam has no damping, so it keeps vibrating after the pulse ends.
            sample from 0 s to 30 ms at 20 kHz
    ```
 
-3. **Geometry, mesh and material.** The beam comes from `geometry/cantilever.step`, meshed with
+3. **Geometry, mesh and material.** The beam comes from `beam.part`, meshed with
    quadratic tetrahedra at a 50 mm target size. Steel: E = 200 GPa, ν = 0.3, ρ = 7,850 kg/m³. The
    fixed end is held, and the pulse acts on the loaded end in -Z.
 
@@ -97,7 +97,7 @@ A single-mode hand estimate, an undamped oscillator at 81.5 Hz under the same ha
 - `cantilever-impact.fea`: the study: geometry, mesh, material, the generated pulse and the transient analysis.
 - `materials.module`: the material the study imports, `steel`.
 - `impactPulse.m`: the half-sine pulse as a function of time, peak and duration.
-- `geometry/cantilever.step`: the beam's geometry, with its body, fixed end and loaded end named.
+- `beam.part`: the beam's geometry, with its body, fixed end and loaded end named.
 - `runmat.toml`: the project file.
 - `runmat.lock`: the resolved project dependencies.
 

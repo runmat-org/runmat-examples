@@ -1,0 +1,18 @@
+// The heater rod, 10 mm in diameter and 100 mm long: its axis is z, from end A (z = 0) to
+// end B (z = 100 mm).
+
+part heater_rod {
+    input radius : length = 5 mm
+    input length : length = 100 mm
+
+    sketch section on origin.xy {
+        c = circle(center = [0 mm, 0 mm], radius = input.radius)
+    }
+    feature body = extrude(profile = sketch.section, distance = input.length)
+
+    region end_a : face = { select = [feature.body.face.start], expect = exactly_one, label = "End A" }
+    region end_b : face = { select = [feature.body.face.end], expect = exactly_one, label = "End B" }
+    region rod_surface : face = { select = [feature.body.face.side(section.c)], expect = exactly_one, label = "Rod surface" }
+
+    output heater_rod = { body = feature.body.body, label = "Heater rod" }
+}

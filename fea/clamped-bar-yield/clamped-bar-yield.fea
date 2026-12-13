@@ -10,10 +10,10 @@
 // 0.93 at 170 C, which would move first yield to about 117 K.
 
 import { steel_s275 } from "./materials.module"
+import { quarter_bar } from "./quarter_bar.part"
 
 geometry bar {
-    file = "./geometry/quarter-bar.step"
-    units = mm
+    design = quarter_bar
     region body : solid { select name "Bar quarter"; expect exactly_one }
     region end_a : face { select name "End A"; expect exactly_one }
     region end_b : face { select name "End B"; expect exactly_one }

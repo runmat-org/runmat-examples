@@ -29,7 +29,7 @@ check that a thermal solver handles volumetric heating and fixed-temperature bou
 
 ## How the study works
 
-1. **Geometry.** `geometry/heater-rod.step` names the body `Heater rod` and the faces `End A`,
+1. **Geometry.** `heater_rod.part` draws the rod and names the body `Heater rod` and the faces `End A`,
    `End B` and `Rod surface`. Quadratic tetrahedra at a 2.5 mm target size.
 
 2. **Material.** AISI 304 stainless steel, k = 16.2 W/m·K (ASM Handbook, Vol. 1).
@@ -75,7 +75,7 @@ The run's energy balance closes to 2 × 10⁻¹³ W.
 
 - `heated-rod-fixed-ends.fea`: the study, with its hand check in the header.
 - `materials.module`: the material the study imports, `stainless_304`.
-- `geometry/heater-rod.step`: the rod as STEP, with the body, both ends and the rod surface named.
+- `heater_rod.part`: the rod's geometry, with its body, end faces and outer surface named.
 - `runmat.toml`: the project file.
 
 ## Related

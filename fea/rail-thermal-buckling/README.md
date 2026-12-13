@@ -24,7 +24,7 @@ which the rail buckles: 0.685.
 
 ## How the study works
 
-1. **Geometry and mesh.** `geometry/rail.step` holds the rail as body `Rail`, with end faces `End A`
+1. **Geometry and mesh.** `rail.part` draws the rail as body `Rail`, with end faces `End A`
    and `End B`. Quadratic tetrahedra at a 5 mm target size, two elements through the 10 mm
    thickness.
 
@@ -74,7 +74,7 @@ factor under 1 means the rail buckles before the full 10 K is reached.
 
 ## What to try
 
-1. Shorten the rail to 1,000 mm in a new STEP file. ΔT_cr goes as 1/L², so it rises to 27.4 K and
+1. Set `length` in `rail.part` to 1,000 mm. ΔT_cr goes as 1/L², so it rises to 27.4 K and
    the load factor to 2.74: the rail now survives the 10 K rise.
 2. Ask for `modes = 3` and compare the higher buckled shapes with the first.
 3. Double `expansion_coefficient` to 24 × 10⁻⁶ /K. The hand check halves ΔT_cr to 3.43 K, a load
@@ -84,7 +84,7 @@ factor under 1 means the rail buckles before the full 10 K is reached.
 
 - `rail-thermal-buckling.fea`: the thermal, preload and buckling study, with the Euler hand check in its header.
 - `materials.module`: the material the study imports, `steel_s275`.
-- `geometry/rail.step`: the rail as STEP, with the body and face names the study selects.
+- `rail.part`: the rail's geometry, with its body and end faces named.
 - `runmat.toml`: the project file.
 
 ## Related

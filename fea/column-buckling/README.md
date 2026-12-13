@@ -30,8 +30,7 @@ The critical load is λ times the reference load, and φ is the buckled shape.
 
 ## How the study works
 
-1. **Geometry and mesh.** The column comes from `geometry/column-100x50.step`, with its body, base
-   and top named in the CAD file. Quadratic tetrahedra at a 25 mm target size.
+1. **Geometry and mesh.** `column.part` draws the column and names its body, base and top. Quadratic tetrahedra at a 25 mm target size.
 
 2. **Material.** Steel: E = 200 GPa, ν = 0.3, ρ = 7,850 kg/m³.
 
@@ -85,7 +84,7 @@ of initial crookedness and load eccentricity, so design codes apply reduction fa
 
 - `column-buckling.fea`: the study: geometry, mesh, material, model, preload and buckling analysis.
 - `materials.module`: the material the study imports, `steel`.
-- `geometry/column-100x50.step`: the column's geometry, with its body, base and top named.
+- `column.part`: the column's geometry, with its body, base and top named.
 - `runmat.toml`: the project file.
 
 ## Related

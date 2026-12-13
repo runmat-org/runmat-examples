@@ -26,7 +26,7 @@ strength over this perfectly plastic estimate.
 
 ## How the study works
 
-1. **Geometry and mesh.** `geometry/cantilever.step` holds the beam as body `Beam`, with faces
+1. **Geometry and mesh.** `beam.part` draws the beam as body `Beam`, with faces
    `Fixed end` and `Loaded end`. Quadratic tetrahedra at a 50 mm target size.
 
 2. **Material.** Mild steel with J2 plasticity and linear isotropic hardening, declared in `materials.module`:
@@ -95,7 +95,7 @@ because the yielded fibers have lost stiffness.
 
 - `cantilever-plastic.fea`: the nonlinear study, with the first-yield and hinge loads in its header.
 - `materials.module`: the material the study imports, `mild_steel`.
-- `geometry/cantilever.step`: the beam as STEP, with the body and end-face names the study selects.
+- `beam.part`: the beam's geometry, with its body, fixed end and loaded end named.
 - `runmat.toml`: the project file.
 
 ## Related

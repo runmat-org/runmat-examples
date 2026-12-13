@@ -30,7 +30,7 @@ which would move first yield to about 117 K.
 
 ## How the study works
 
-1. **Geometry.** `geometry/quarter-bar.step` holds one quarter of the bar, cut on its two
+1. **Geometry.** `quarter_bar.part` draws one quarter of the bar, cut on its two
    mid-planes, with faces `End A`, `End B`, `Mid-plane Y` and `Mid-plane Z`.
 
 2. **Mesh.** Quadratic tetrahedra at a 2 mm target size.
@@ -95,7 +95,7 @@ bar, as the uniaxial hand check expects.
 
 - `clamped-bar-yield.fea`: the elastic-plastic thermal stress study, with its hand check in the header.
 - `materials.module`: the material the study imports, `steel_s275`.
-- `geometry/quarter-bar.step`: a quarter of the bar as STEP, with the body and face names the study selects.
+- `quarter_bar.part`: the quarter bar's geometry, with its body, end faces and mid-plane faces named.
 - `runmat.toml`: the project file.
 
 ## Related

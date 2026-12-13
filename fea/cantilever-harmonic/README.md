@@ -30,8 +30,8 @@ deflection.
 
 ## How the study works
 
-1. **Geometry and mesh.** The beam comes from `geometry/cantilever.step`, with its body, fixed end
-   and loaded end named in the CAD file. Quadratic tetrahedra at a 50 mm target size.
+1. **Geometry and mesh.** `beam.part` draws the beam and names its body, fixed end and
+   loaded end. Quadratic tetrahedra at a 50 mm target size.
 
 2. **Material.** Steel, E = 200 GPa, ν = 0.3, ρ = 7,850 kg/m³, with Rayleigh damping:
 
@@ -92,7 +92,7 @@ retained modes cover the response least well.
 
 - `cantilever-harmonic.fea`: the study: geometry, mesh, damped material, frequency-domain force, modes and harmonic response.
 - `materials.module`: the material the study imports, `steel`.
-- `geometry/cantilever.step`: the beam's geometry, with its body, fixed end and loaded end named.
+- `beam.part`: the beam's geometry, with its body, fixed end and loaded end named.
 - `runmat.toml`: the project file.
 
 ## Related

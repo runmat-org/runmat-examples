@@ -1,8 +1,8 @@
 import { steel } from "./materials.module"
+import { tuning_fork } from "./tuning_fork.part"
 
 geometry fork {
-    file = "./geometry/tuning-fork.step"
-    units = mm
+    design = tuning_fork
     region body : solid { select name "Tuning fork"; expect exactly_one }
     region fixed_end : face { select name "Fixed end"; expect exactly_one }
 }

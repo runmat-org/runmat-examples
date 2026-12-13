@@ -5,10 +5,10 @@
 // profile's 6 dB per octave slopes. 3% modal damping.
 
 import { steel } from "./materials.module"
+import { bracket } from "./bracket.part"
 
 geometry bracket {
-    file = "./geometry/bracket.step"
-    units = mm
+    design = bracket
     region body : solid { select name "WallHook_30mm"; expect exactly_one }
     region mounting_holes : face { select name "Mounting holes"; expect one_or_more }
 }

@@ -3,10 +3,10 @@
 // analysis, which returns the load factor on 250 kN at which the column buckles, and the buckled shape.
 
 import { steel } from "./materials.module"
+import { column } from "./column.part"
 
 geometry column {
-    file = "./geometry/column-100x50.step"
-    units = mm
+    design = column
     region body : solid { select name "Column"; expect exactly_one }
     region base : face { select name "Base"; expect exactly_one }
     region top : face { select name "Top"; expect exactly_one }

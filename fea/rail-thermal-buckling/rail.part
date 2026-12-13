@@ -1,0 +1,22 @@
+// The steel rail, 2000 mm long with a 20 x 10 mm section: x runs along the rail from end A
+// (x = 0) to end B (x = 2000 mm); the section spans y = 0 to 20 mm and z = 0 to 10 mm.
+
+part rail {
+    input length : length = 2000 mm
+    input width : length = 20 mm
+    input height : length = 10 mm
+
+    // The section in the y-z plane; the extrusion runs along +x.
+    sketch section on origin.yz {
+        l1 = line(start = [0 mm, 0 mm], end = [input.width, 0 mm])
+        l2 = line(start = [input.width, 0 mm], end = [input.width, input.height])
+        l3 = line(start = [input.width, input.height], end = [0 mm, input.height])
+        l4 = line(start = [0 mm, input.height], end = [0 mm, 0 mm])
+    }
+    feature body = extrude(profile = sketch.section, distance = input.length)
+
+    region end_a : face = { select = [feature.body.face.start], expect = exactly_one, label = "End A" }
+    region end_b : face = { select = [feature.body.face.end], expect = exactly_one, label = "End B" }
+
+    output rail = { body = feature.body.body, label = Rail }
+}
