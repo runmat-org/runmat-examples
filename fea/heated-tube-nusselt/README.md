@@ -94,5 +94,5 @@ the warm water would lose a little less pressure.
 
 - [Conjugate heat transfer in RunMat](https://runmat.com/simulation/conjugate-heat-transfer)
 - [Conjugate heat transfer physics reference](https://runmat.com/docs/simulation/physics/conjugate-heat-transfer) and [interface conditions](https://runmat.com/docs/simulation/constraints/interfaces)
-- [Insulated oil line heat loss](../insulated-oil-line) and [hydraulic line pressure drop](../hydraulic-line-poiseuille)
+- [Hydraulic line pressure drop](../hydraulic-line-poiseuille)
 - [Download RunMat](https://runmat.com/download)
