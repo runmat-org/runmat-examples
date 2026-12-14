@@ -53,19 +53,48 @@ acoustic solution takes over from the hand check.
    }
    ```
 
-4. **Study.** A harmonic sweep at the one-third-octave centers, and the transmission loss between
-   the inlet and the outlet:
+4. **Study.** A harmonic sweep at the one-third-octave centers, the transmission loss between the
+   inlet and the outlet sampled in every band, and an assessment of the 500 Hz band against the
+   15 dB target:
 
    ```
    acoustic harmonic {
        frequencies = [50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000] Hz
    }
-   output transmission_loss = transmission_loss(
-       analysis.sound,
-       incident = geometry.muffler.region.inlet,
-       transmitted = geometry.muffler.region.outlet,
+   output transmission_loss {
+       value = sample(
+           transmission_loss(
+               analysis.sound,
+               incident = geometry.muffler.region.inlet,
+               transmitted = geometry.muffler.region.outlet,
+           ),
+           over = frequency,
+           at = [50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000] Hz,
+       )
+       retention = explicit_samples
+       maximum_samples = 17
+   }
+   output transmission_loss_500 = max(
+       sample(
+           transmission_loss(
+               analysis.sound,
+               incident = geometry.muffler.region.inlet,
+               transmitted = geometry.muffler.region.outlet,
+           ),
+           over = frequency,
+           at = [500 Hz],
+       ),
+       over = frequency,
    )
+   assessment target_500 {
+       value = output.transmission_loss_500
+       minimum = 15
+       evidence = authored_samples
+   }
    ```
+
+   Without `sample(..., over = frequency, at = [...])`, an output on a harmonic sweep is kept for
+   the last frequency only.
 
 ## Results
 
@@ -81,9 +110,10 @@ Single-chamber plane-wave hand check, m = 12.96 and L = 170 mm:
 | 1000 Hz | 0.1 dB |
 
 The study returns the pressure field, the sound pressure level and the transmission loss in each
-band. Compare the 500 Hz band with the 15 dB target and with the 20 to 30 dB that two chambers in
-series should give. A single chamber passes sound near kL = π (1,009 Hz); look at the 1000 Hz band
-to see how much of that pass band the second chamber and the baffle close.
+band. The `target_500` assessment passes or fails the 500 Hz band against the 15 dB target; compare
+that band also with the 20 to 30 dB that two chambers in series should give. A single chamber
+passes sound near kL = π (1,009 Hz); look at the 1000 Hz band to see how much of that pass band the
+second chamber and the baffle close.
 
 ## What to try
 
