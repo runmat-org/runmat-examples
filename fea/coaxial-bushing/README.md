@@ -85,5 +85,5 @@ For a fixed 80 mm sleeve, a bore of 29.4 mm (a = b/e) gives the lowest peak fiel
 
 - [Electromagnetic simulation in RunMat](https://runmat.com/simulation/electromagnetic)
 - [Electromagnetic physics reference](https://runmat.com/docs/simulation/physics/electromagnetic) and [electromagnetic constraints](https://runmat.com/docs/simulation/constraints/electromagnetic)
-- [Hall current sensor core flux](../hall-current-sensor) and [AC resistance of a round conductor](../round-conductor-ac)
+- [AC resistance of a round conductor](../round-conductor-ac)
 - [Download RunMat](https://runmat.com/download)

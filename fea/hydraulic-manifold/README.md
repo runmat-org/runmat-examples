@@ -105,5 +105,5 @@ The ports reach Re 2000, the edge of this laminar study, at about 43 L/min.
 
 - [Fluid flow simulation in RunMat](https://runmat.com/simulation/fluid-flow)
 - [Fluid physics reference](https://runmat.com/docs/simulation/physics/fluid) and the [model a part guide](https://runmat.com/docs/mcad/guides/model-a-part)
-- [Hydraulic line pressure drop](../hydraulic-line-poiseuille) and [paddle flow switch deflection](../paddle-flow-switch)
+- [Hydraulic line pressure drop](../hydraulic-line-poiseuille)
 - [Download RunMat](https://runmat.com/download)

@@ -100,5 +100,5 @@ read the delay between their peaks; 100 mm divided by that delay is the solved w
 
 - [Fluid-structure simulation in RunMat](https://runmat.com/simulation/fluid-structure)
 - [Fluid-structure interaction physics reference](https://runmat.com/docs/simulation/physics/fluid-structure-interaction) and [transient study guide](https://runmat.com/docs/simulation/language/guides/transient-study-with-generated-inputs)
-- [Paddle flow switch deflection](../paddle-flow-switch) and [pipe flow start-up](../pipe-start-up)
+- [Pipe flow start-up](../pipe-start-up)
 - [Download RunMat](https://runmat.com/download)
