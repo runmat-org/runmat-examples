@@ -24,13 +24,13 @@ drawing window_frame {
         scale = 1/2
         projection = third_angle
 
-        view top = standard(orientation = top, model = window_frame, at = [115, 175] mm, display = visible_lines)
+        view top = standard(orientation = top, model = window_frame, at = [142, 193] mm, display = visible_lines)
         view a_a = section(
             from = top,
             plane = feature.fastener_holes.face.wall(a),
             label = A,
             model = window_frame,
-            at = [115, 55] mm,
+            at = [142, 71] mm,
             display = visible_lines,
         )
         view iso = standard(

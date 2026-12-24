@@ -36,7 +36,7 @@ drawing arm {
             plane = feature.pad.face.side(pad_s.c),
             label = A,
             model = arm,
-            at = [150, 88] mm,
+            at = [157, 88] mm,
             display = hidden_lines,
         )
         view b = detail(

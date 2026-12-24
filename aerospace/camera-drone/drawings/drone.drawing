@@ -54,7 +54,7 @@ drawing drone {
     annotation b5 = balloon(
         occurrence = [{ name = arm_rear_right }, { name = unit }, { name = motor }, { name = motor }],
         table = parts,
-        view = top,
+        view = iso,
     )
     annotation b6 = balloon(occurrence = [{ name = gimbal }, { name = camera }], table = parts, view = front)
     annotation b7 = balloon(occurrence = [{ name = vision_front_left }], table = parts, view = iso)
