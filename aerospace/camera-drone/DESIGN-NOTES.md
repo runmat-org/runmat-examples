@@ -5,6 +5,34 @@ what changed and the margin that resulted. Hand checks are labelled "hand estima
 from a study or simulation in this folder is labelled "solved". An entry whose study has not run
 yet reads "solve pending" and is updated when the result lands.
 
+## 2026-12-25: Skid, yaw arm and arm mode solved again on two meshes
+
+- **Requirement.** The README's results should be values that hold when the mesh changes.
+- **Problem.** The peaks quoted for the landing skid (23.9 MPa, 2026-11-07) and the gimbal yaw arm
+  (76.3 MPa, 2026-11-14) sit in sharp corners, where the computed stress depends on the mesh. The
+  arm's first flap mode was still a hand estimate.
+- **Evidence.** Each study solved with RunMat 0.7.9 at its own mesh size and at a finer one:
+
+  | Study | Quantity | As shipped | Finer mesh |
+  | --- | --- | --- | --- |
+  | `landing_skid.fea`, 2 mm and 1.4 mm | largest movement | 0.0948 mm | 0.0951 mm |
+  | | surface stress 1.5 mm or more from the strut corners | 9.1 MPa | 8.0 MPa |
+  | | peak, in a strut corner | 15.3 MPa | 17.7 MPa |
+  | `yaw_arm_landing.fea`, 0.8 mm and 0.55 mm | largest movement | 0.0129 mm | 0.0130 mm |
+  | | back face at the root | 8.3 MPa | 8.4 MPa |
+  | | peak, at the edge of the bonded motor | 36.1 MPa | 45.0 MPa |
+  | `arm_modal.fea`, 3 mm and 2 mm | first flap mode, 88.2 mm arm | 533.1 Hz | 533.1 Hz |
+
+  - The movements and the back-face stress agree with the November solves (0.095 mm, 0.013 mm and
+    about 8 MPa).
+  - The two peaks still rise on the finer mesh, so margins taken from a single peak (2.3 × for the
+    skid, 2.4 × for the yaw arm) don't hold as numbers. Every peak solved so far is under its limit.
+  - The hand estimate for the 88.2 mm arm is 521 Hz, 2 % under the solved 533 Hz. The 90.6 mm rear
+    arm isn't solved; its hand estimate stays 499 Hz. The study fixes the pin bore, so 533 Hz is an
+    upper bound on the installed arm.
+- **Result.** The README gives the movements, the stress away from the corners and the solved flap
+  mode. No part changes.
+
 ## 2026-12-12: Arm first-mode target follows the 174 mm props: 476 → 442 Hz
 
 - **Requirement.** The arm's first flap mode must sit above 1.2 × the full-throttle blade pass.

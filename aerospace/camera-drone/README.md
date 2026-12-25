@@ -6,8 +6,8 @@ A foldable camera quadcopter designed in one project: a lofted two-part shell, f
 on hinge pins, motor pods with folding props, a 3-axis gimbal, landing skids and a flush rear
 battery. The flight controller and the 4-in-1 ESC are schematics with routed boards and circuit
 simulations, and the arm, the skids, the gimbal arm and the ESC have FEA studies. The flight
-controller's 5 V buck settles at 4.982 V against a 4.85–5.15 V spec, and the landing skid carries
-a 1 m/s touchdown at a peak of 23.9 MPa against its 55 MPa allowable.
+controller's 5 V buck settles at 4.982 V against a 4.85–5.15 V spec, and the landing skid moves
+0.095 mm in a 1 m/s touchdown, with its stress under the 55 MPa allowable.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".artifacts/thumbnail.webp">
@@ -91,16 +91,19 @@ These results are recorded in DESIGN-NOTES.md:
 | Buck inductor peak | 2.14 A | ≤ 3 A | solved |
 | 5 V rail over 1 % resistors, 2,000 runs | mean 4.982 V, σ 19.4 mV, 100 % in band | 4.9–5.1 V | solved |
 | ESC current-sense corner | 15.92 kHz | 14–18 kHz | solved |
-| Landing skid, 3.5 mm rail | 23.9 MPa peak von Mises | 55 MPa | solved |
-| Gimbal yaw arm, 3.5 mm drop | 76.3 MPa element peak | 184 MPa | solved |
-| Arm first flap mode | 499 Hz | 442 Hz | hand estimate |
+| Landing skid, 3.5 mm rail | under 10 MPa away from the strut corners; moves 0.095 mm | 55 MPa | solved |
+| Gimbal yaw arm, 3.5 mm drop | about 8 MPa on the back face at the root; moves 0.013 mm | 184 MPa | solved |
+| Arm first flap mode, 88.2 mm arm | 533 Hz | 442 Hz | solved |
+| Arm first flap mode, 90.6 mm rear arm | 499 Hz | 442 Hz | hand estimate |
 | ESC board, worst edge bridge | about 65 °C | 85 °C | hand estimate |
 
-The arm and ESC thermal studies are set up in `simulation/` with their results pending, and the
-notes say so for each one. The arm stiffness drove the change from a 0/90 laminate (E = 65 GPa,
-first mode about 433 Hz) to the 0-dominated layup at 90 GPa, when the target was 476 Hz for the
-166 mm props. The ESC cooling drove the change from polycarbonate bosses, a conduction path of
-about 258 K/W, to an aluminum belly heatsink with 14 fins in the props' downwash.
+The skid and the yaw arm also show higher stresses in sharp corners. Those values grow as the mesh
+gets finer, so the table gives the stress away from the corners; the notes list both. The ESC
+thermal study is set up in `simulation/` with its result pending. The arm stiffness drove the change
+from a 0/90 laminate (E = 65 GPa, first mode about 433 Hz) to the 0-dominated layup at 90 GPa, when
+the target was 476 Hz for the 166 mm props. The ESC cooling drove the change from polycarbonate
+bosses, a conduction path of about 258 K/W, to an aluminum belly heatsink with 14 fins in the props'
+downwash.
 
 ## What to try
 
