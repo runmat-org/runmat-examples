@@ -72,12 +72,12 @@ from zero at the fixed end to 0.301 mm at the free end, with the beam bent in it
 | --- | --- |
 | Free-end displacement at 18.5 ms | 0.301 mm |
 | Static tip deflection under 1 kN, PL³/3EI | 0.200 mm |
-| Peak von Mises stress at 18.5 ms, at the fixed end | 8.90 MPa |
+| Peak von Mises stress at 18.5 ms, at the fixed end | 8.78 MPa |
 | Free-end velocity at 18.5 ms | 7.46 mm/s |
 | Energy put in by the pulse | 0.232 J |
 
 The energy in the beam at the end of the run equals the work done by the pulse, and the run reports
-a relative energy-balance error of 4 × 10⁻¹¹. With no damping that is the expected result.
+a relative energy-balance error of 1 × 10⁻¹¹. With no damping that is the expected result.
 
 A single-mode hand estimate, an undamped oscillator at 81.5 Hz under the same half-sine, peaks at
 1.55 × the static deflection, 0.311 mm. The FE result at 18.5 ms is within 4 % of it.

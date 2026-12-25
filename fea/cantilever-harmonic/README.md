@@ -78,7 +78,7 @@ near its frequency.
 A single-mode hand estimate at 80 Hz, using the 81.5 Hz Euler–Bernoulli frequency and the damping
 above, gives 0.422 mm. The FE amplitude is a little higher because shear and rotary inertia, which
 the beam formula leaves out, lower the true frequency and put 80 Hz closer to resonance. The run
-reports a modal truncation balance error of 0.092 at 200 Hz, the top of the sweep, where the eight
+reports a modal truncation balance error of 0.096 at 200 Hz, the top of the sweep, where the eight
 retained modes cover the response least well.
 
 ## What to try
