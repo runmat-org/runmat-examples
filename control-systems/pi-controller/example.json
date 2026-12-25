@@ -4,7 +4,7 @@
   "pickerTitle": "Add integral action",
   "pickerLine": "Control systems",
   "line": "A PI controller removes the 29% steady-state error left by proportional control.",
-  "description": "P and PI control of a two-lag thermal plant, G(s) = 2/((10s + 1)(2s + 1))",
+  "description": "P and PI control of a two-lag thermal plant, G(s) = 2/((10s + 1)(2s + 1)); the PI controller is the transfer function Kp + Ki/s",
   "topic": "control-systems",
   "topicLabel": "Control systems",
   "group": null,

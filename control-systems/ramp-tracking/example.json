@@ -4,7 +4,7 @@
   "pickerTitle": "Ramp tracking error",
   "pickerLine": "Control systems",
   "line": "A type-1 loop follows a ramp with a constant lag of 1/Kv = 0.5.",
-  "description": "Ramp response of the unity-feedback loop; a type-1 loop lags a ramp by 1/Kv",
+  "description": "Ramp response of the unity-feedback loop, as the step response of T/s; a type-1 loop lags a ramp by 1/Kv",
   "topic": "control-systems",
   "topicLabel": "Control systems",
   "group": null,

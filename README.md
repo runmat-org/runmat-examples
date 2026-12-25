@@ -171,7 +171,7 @@ Learn more at [runmat.com](https://runmat.com), or see what it does for
 - [Order tracking on a run-up](automotive-transportation/order-tracking): A 4-cylinder's orders, resampled to shaft angle.
 - [Quarter-car ride](automotive-transportation/quarter-car): Body acceleration against damping on an ISO 8608 class C road.
 
-### [Construction](https://runmat.com/cad)
+### [Civil engineering](https://runmat.com/cad)
 
 - [A two-story house, foundation to roof, with its MEP](construction/house) (design project): A 2,400 sq ft wood-framed stucco house: footings, framing, shear walls, envelope layers, interior, and the electrical, plumbing and HVAC routed through the framing.
 
@@ -365,9 +365,9 @@ Learn more at [runmat.com](https://runmat.com), or see what it does for
 ### [Control systems](https://runmat.com/math/control-systems)
 
 - [Add integral action](control-systems/pi-controller): A PI controller removes the 29% steady-state error left by proportional control.
-- [Check a gain margin by hand](control-systems/margins-three-ways): margin, the Routh array and rlocus all give a gain margin of 3.
+- [Check a gain margin by hand](control-systems/margins-three-ways): The frequency response, the Routh array and rlocus all give a gain margin of 3.
 - [Damping ratio and overshoot](control-systems/damping-overshoot): Pole locations and step responses for damping ratios of 0.2, 0.5 and 0.8.
-- [Discretize with c2d](control-systems/sample-controller): Sampling at 0.5 s with a zero-order hold raises the overshoot from 25% to 40%.
+- [Discretize with a zero-order hold](control-systems/sample-controller): Sampling at 0.5 s with a zero-order hold raises the overshoot from 25% to 40%.
 - [Low-pass Bode plot](control-systems/low-pass-bode): A second-order low-pass filter with a natural frequency of 10 rad/s and damping ratio 0.707, drawn by RunMat.
 - [LQR for an inverted pendulum](control-systems/pendulum-lqr): State feedback from lqr, simulated with ode45 from a 0.2 rad tilt.
 - [Proportional gain and overshoot](control-systems/gain-sweep): Step responses for K = 0.5, 1 and 2, with rise time and overshoot from stepinfo.

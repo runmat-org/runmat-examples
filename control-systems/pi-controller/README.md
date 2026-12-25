@@ -44,7 +44,7 @@ then reduces to L(s) = 0.25/(s(2s + 1)), and the closed loop is a second-order s
 
    ```matlab
    Kp = 1.25;
-   C = pid(Kp, Kp/10);
+   C = tf([Kp Kp/10], [1 0]);
    P = feedback(Kp*G, 1);
    T = feedback(C*G, 1);
    ```
@@ -56,9 +56,14 @@ then reduces to L(s) = 0.25/(s(2s + 1)), and the closed loop is a second-order s
 
 ## Results
 
-The script prints the final value and error of the P loop and the final value, overshoot and
-settling time of the PI loop. From the closed-loop formulas above, the P loop settles at 0.714
-(28.6 % error) and the PI loop at 1. For the PI loop's second-order response with ζ = 0.707 the
+The script prints:
+
+```
+P only: settles at 0.714 (error 28.6%)
+PI:     settles at 1.000, overshoot 4.3%, settling 17.0 s
+```
+
+The final values match the closed-loop formulas above. For the PI loop's second-order response with ζ = 0.707 the
 standard formula gives 4.3 % overshoot, with the peak at 12.6 s and the response inside the 2 %
 band from about 16.9 s.
 
@@ -71,7 +76,7 @@ climbing, peaks just above 1 and settles at the setpoint.
 1. Raise `Kp` to 5 in the P loop. The final value becomes 10/11 = 0.909, still 9.1 % short.
 2. Set the integral gain to `Kp/2` so the zero no longer cancels the slow pole, and compare the
    overshoot and settling time.
-3. Double both gains, `pid(2.5, 0.25)`. The loop becomes 0.5/(s(2s + 1)), with ζ = 0.5 and a
+3. Double both gains with `Kp = 2.5`. The loop becomes 0.5/(s(2s + 1)), with ζ = 0.5 and a
    formula overshoot of 16.3 %.
 
 ## Files

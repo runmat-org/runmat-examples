@@ -34,14 +34,18 @@ same G(s) = 10/(s(s + 1)(s + 5)) used in the other control examples, with a prop
    G = 5/(s*(s + 1)*(s + 5));
    ```
 
-2. **Discretize with a zero-order hold** at each sample time and measure the closed-loop step:
+2. **Discretize with a zero-order hold** at each sample time. The script writes G in state-space
+   form and takes the eigenvalues `lam` and eigenvectors `Vec` of its state matrix. These give the
+   state and input matrices over one sample period:
 
    ```matlab
-   for Ts = [0.1 0.5]
-       Gd = c2d(G, Ts, 'zoh');
-       S = stepinfo(feedback(Gd, 1));
-   end
+   Ad = real(Vec*diag(exp(lam*Ts))/Vec);
+   Bd = real(Vec*diag(phi)/Vec*B);
    ```
+
+   `phi` holds the integral of `exp(lam*t)` over the period. The poles of the sampled loop come from
+   `eig(Ad)`, and `tf` builds the discrete transfer function `Gd{j}` from them. `stepinfo` then
+   measures the closed-loop step.
 
 3. **Measure the continuous loop** with `stepinfo(feedback(G, 1))` for comparison.
 
@@ -49,9 +53,15 @@ same G(s) = 10/(s(s + 1)(s + 5)) used in the other control examples, with a prop
 
 ## Results
 
-The script prints the overshoot and settling time for each sample time and for the continuous
-loop. The continuous loop at this gain is the K = 0.5 case of the
-[gain sweep](../gain-sweep), whose captured run gives 25 % overshoot and 8.9 s settling.
+The script prints:
+
+```
+Ts = 0.1 s: overshoot 28%, settling 8.9 s
+Ts = 0.5 s: overshoot 40%, settling 15.5 s
+Continuous:  overshoot 25%, settling 8.9 s
+```
+
+The continuous loop at this gain is the K = 0.5 case of the [gain sweep](../gain-sweep).
 
 In the figure, the 0.1 s response lies almost on top of the continuous curve, peaking slightly
 higher. The 0.5 s response peaks highest, dips furthest below 1 on the first undershoot, and takes a
@@ -60,9 +70,9 @@ which shows up as the larger overshoot.
 
 ## What to try
 
-1. Add `Ts = 1` to the loop and look at the overshoot.
-2. Try `Ts = 0.2` and see where its response falls between the two curves.
-3. Raise the gain in `G` to 10 and repeat. The continuous loop is then the K = 1 case of the gain
+1. Change `Tss = [0.1 0.5]` to `[0.1 1]` and look at the overshoot.
+2. Try `Tss = [0.1 0.2]` and see where its response falls between the two curves.
+3. Raise the gain to 10 in `G` and in `C`, and repeat. The continuous loop is then the K = 1 case of the gain
    sweep, with 49 % overshoot, and the sampled loops start from less margin.
 
 ## Files

@@ -1,11 +1,11 @@
-# Gain margin three ways: margin, the Routh array and the root locus
+# Gain margin three ways: frequency response, the Routh array and the root locus
 
 [![Open in RunMat](https://runmat.com/badges/open-in-runmat.svg)](https://runmat.com/sandbox?example=control-systems-margins-three-ways)
 
 This example finds how much the loop gain of G(s) = 10/(s(s + 1)(s + 5)) can rise before the
-unity-feedback loop goes unstable, by three independent routes: `margin` on the open-loop
-frequency response, the Routh stability condition, and the gain at which the root locus reaches
-the imaginary axis. All three give a gain margin of 3 (9.54 dB), with the locus crossing the
+unity-feedback loop goes unstable, by three independent routes: the open-loop frequency
+response, the Routh stability condition, and the gain at which the root locus reaches the
+imaginary axis. All three give a gain margin of 3 (9.54 dB), with the locus crossing the
 imaginary axis at ±2.24 rad/s.
 
 <picture>
@@ -30,13 +30,17 @@ different side of the same fact.
 
 ## How the example works
 
-1. **Build the plant and call `margin`**, which returns gain margin, phase margin and their
-   crossover frequencies:
+1. **Build the plant and find the two crossover frequencies** with `fzero`. `H` is G on the
+   imaginary axis: at `Wcg` its imaginary part is zero, and at `Wcp` its magnitude is 1:
 
    ```matlab
    s = tf('s');
    G = 10/(s*(s + 1)*(s + 5));
-   [Gm, Pm, Wcg, Wcp] = margin(G);
+   H = @(w) 10 ./ polyval([1 6 5 0], 1i*w);
+   Wcg = fzero(@(w) imag(H(w)), [1 4]);
+   Wcp = fzero(@(w) abs(H(w)) - 1, [0.5 2]);
+   Gm = 1/abs(H(Wcg));
+   Pm = 180 + angle(H(Wcp))*180/pi;
    ```
 
 2. **Print the Routh limit** from the coefficient condition: `6*5/10`.
@@ -57,14 +61,15 @@ different side of the same fact.
 
 ## Results
 
-The figure title reports the crossing frequency from `margin`:
+The script prints:
 
 ```
-Root locus: crosses the imaginary axis at 2.24 rad/s
+Gain margin 3.000 (9.54 dB) at 2.2361 rad/s; phase margin 25.4 deg at 1.227 rad/s
+Routh limit: K < 3.000
+Closed-loop poles at K = 3: -6.0000, +/-2.2361i
 ```
 
-The script also prints the margins, the Routh limit and the poles at the margin gain. The values
-below come from the formulas above. The gain margin is 3, or 20·log₁₀3 = 9.54 dB, at ω_cg = √5 = 2.236 rad/s.
+These match the formulas above. The gain margin is 3, or 20·log₁₀3 = 9.54 dB, at ω_cg = √5 = 2.236 rad/s.
 At K = 3 the closed-loop poles are −6 and ±2.236j. The phase margin at unity gain, from the
 open-loop phase −90° − atan ω − atan(ω/5), is about 25.4° at a gain crossover near 1.227 rad/s.
 
@@ -75,18 +80,22 @@ imaginary axis at the red markers. The branch from −5 runs left along the real
 ## What to try
 
 1. Move the pole at −5 to −10: `G = 20/(s*(s + 1)*(s + 10))` keeps the same low-frequency gain.
+   Change `H` to match: `20 ./ polyval([1 11 10 0], 1i*w)`.
    The Routh condition becomes 11·10 > 20K, a gain margin of 5.5.
-2. Run `margin(2*G)`. By the Routh condition the margin halves to 1.5 (3.52 dB), and the
-   crossing frequency stays at √5 rad/s.
+2. Double the gain: use 20 in place of 10 in `G` and `H`. By the Routh condition the margin halves
+   to 1.5 (3.52 dB), and the crossing frequency stays at √5 rad/s.
+
+The `Routh limit` line and the coefficients in `roots` belong to the original G. Change them too when
+you change the plant.
 
 ## Files
 
-- `margins-three-ways.m`: the script: margin, Routh limit, closed-loop poles and the root locus.
+- `margins-three-ways.m`: the script: margins from the frequency response, Routh limit, closed-loop poles and the root locus.
 - `runmat.toml`: the project file.
 
 ## Related
 
 - [Control systems in RunMat](https://runmat.com/math/control-systems)
 - [Proportional gain sweep](../gain-sweep) and [Nyquist stability](../nyquist-stability)
-- Function reference: [`rlocus`](https://runmat.com/docs/reference/builtins/rlocus), [`roots`](https://runmat.com/docs/reference/builtins/roots), [`bode`](https://runmat.com/docs/reference/builtins/bode)
+- Function reference: [`rlocus`](https://runmat.com/docs/reference/builtins/rlocus), [`fzero`](https://runmat.com/docs/reference/builtins/fzero), [`roots`](https://runmat.com/docs/reference/builtins/roots)
 - [Download RunMat](https://runmat.com/download)
